@@ -33,6 +33,9 @@ for (const path of PAGES) {
     test('has no serious or critical axe violations', async ({ page, javaScriptEnabled }) => {
       // O axe é injetado por script: sem JavaScript não há como rodá-lo.
       test.skip(!javaScriptEnabled, 'axe exige JavaScript habilitado');
+      // Com movimento reduzido todo o conteúdo já nasce no estado final: o axe confere a página inteira (inclusive
+      // abaixo da dobra) e não mede texto no meio de uma revelação, o que fazia o contraste falhar no runner lento do CI.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
       // Entradas e revelações em andamento deixam o texto semitransparente e enganam o cálculo de contraste.
       await page.evaluate(() => Promise.all(document.getAnimations()
