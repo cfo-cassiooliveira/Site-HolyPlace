@@ -53,6 +53,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # O teste do render-og gera as artes Open Graph num Chromium real.
+      - run: npx playwright install --with-deps chromium
       - run: npm test
 
   e2e:
