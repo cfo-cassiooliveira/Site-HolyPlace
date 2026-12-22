@@ -1,0 +1,887 @@
+/*
+ * Quem somos: história, 99 ovelhas, o nome, tripé, linha do tempo, fundadores, mídia e dúvidas.
+ * Componentes reutilizáveis ficam em css/components/. Só transform e opacity animam.
+ */
+
+/* Seções com elementos que entram por transform não podem criar rolagem horizontal. */
+.story,
+.flock,
+.name,
+.tripod,
+.chronicle,
+.founders,
+.press {
+  overflow-x: clip;
+}
+
+/* ---------- Abertura ---------- */
+.page-hero .button--ghost,
+.page-hero[data-surface="dark"] a.button--ghost {
+  background: color-mix(in srgb, var(--color-navy-900) 70%, transparent);
+}
+
+/* ---------- Nossa história ---------- */
+.story__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.story__text.pending-host[data-pending] {
+  padding-block-start: 1.75rem;
+}
+
+.story__lead {
+  color: var(--color-navy-800);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-snug);
+}
+
+/* Colagem: foto em arco com uma segunda foto redonda sobreposta. */
+.story__collage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  padding-block-end: 4rem;
+}
+
+.story__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-lg) var(--radius-lg);
+  background: var(--color-navy-700);
+  box-shadow: var(--shadow-lg);
+}
+
+.story__photo--round {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: -1rem;
+  inline-size: 46%;
+  aspect-ratio: 1;
+  border: 0.375rem solid var(--color-bg);
+  border-radius: 50%;
+}
+
+@media (width >= 992px) {
+  .story__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-8);
+  }
+
+  .story__collage {
+    inline-size: 100%;
+  }
+
+  .story__photo--round {
+    inset-inline-end: -3rem;
+  }
+}
+
+/* ---------- 99 ovelhas ---------- */
+.flock__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.flock__figure {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+/* 11 x 9 = 99 pontos desenhados por um único gradiente repetido. */
+.flock__field {
+  aspect-ratio: 11 / 9;
+  background-image: radial-gradient(circle, var(--color-navy-500) 0 34%, transparent 36%);
+  background-size: calc(100% / 11) calc(100% / 9);
+}
+
+/* O ponto que se perdeu: laranja, fora do rebanho, com um anel que pulsa. */
+.flock__lost {
+  position: absolute;
+  inset-block-end: -1rem;
+  inset-inline-end: -0.5rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.flock__lost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.flock__verse {
+  max-inline-size: 24ch;
+  margin-block: var(--space-5) var(--space-3);
+  color: var(--color-navy-800);
+  font-size: var(--text-script-md);
+  line-height: 1.2;
+}
+
+.flock__cite {
+  margin-block-end: var(--space-4);
+}
+
+.flock__cite cite {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-navy-800);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-style: normal;
+  font-weight: var(--font-weight-black);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flock__lost {
+    animation: flock-wander 7s ease-in-out infinite alternate;
+  }
+
+  .flock__lost::after {
+    animation: flock-ring 2.4s ease-out infinite;
+  }
+}
+
+@keyframes flock-wander {
+  to {
+    transform: translate3d(-0.75rem, -1.25rem, 0);
+  }
+}
+
+@keyframes flock-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@media (width >= 992px) {
+  .flock__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-8);
+  }
+}
+
+/* ---------- O nome ---------- */
+.name {
+  display: grid;
+  min-block-size: clamp(30rem, 90svh, 52rem);
+  place-items: center;
+  isolation: isolate;
+  background: var(--color-navy-900);
+  text-align: center;
+}
+
+.name__photo {
+  z-index: -2;
+}
+
+.name__veil {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, color-mix(in srgb, var(--color-navy-900) 78%, transparent), color-mix(in srgb, var(--color-navy-900) 92%, transparent)),
+    linear-gradient(180deg, var(--color-navy-900), transparent 30%, transparent 70%, var(--color-navy-900));
+}
+
+.name__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.name__title {
+  margin-block-end: var(--space-4);
+  color: var(--color-white);
+  font-size: var(--text-script-xl);
+  text-shadow: 0 6px 40px color-mix(in srgb, var(--color-orange-500) 45%, transparent);
+}
+
+.name__meaning {
+  margin-block-end: var(--space-7);
+  color: var(--color-yellow-400);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.verse {
+  max-inline-size: 46rem;
+  margin: 0 0 var(--space-6);
+}
+
+.verse__text {
+  max-inline-size: none;
+  margin-block-end: var(--space-3);
+  color: var(--color-white);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.verse__text::before {
+  content: "“";
+  display: block;
+  color: var(--color-accent-on-dark);
+  font-family: var(--font-script);
+  font-size: var(--text-script-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: 0.6;
+}
+
+.verse__cite {
+  margin: 0;
+  max-inline-size: none;
+}
+
+.verse__cite cite {
+  display: inline-block;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-yellow-400);
+  border-radius: var(--radius-pill);
+  color: var(--color-yellow-400);
+  font-size: var(--text-sm);
+  font-style: normal;
+  font-weight: var(--font-weight-black);
+}
+
+.name__claim {
+  max-inline-size: 36rem;
+  margin: 0;
+  color: var(--color-sky-100);
+  font-size: var(--text-lg);
+}
+
+/* ---------- Pregação, oração e música ---------- */
+.tripod__head {
+  margin-block-end: var(--space-7);
+}
+
+.tripod__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tripod .story-card {
+  aspect-ratio: 4 / 5;
+}
+
+.tripod .story-card__text {
+  margin-block-end: 0;
+}
+
+@media (width >= 768px) {
+  .tripod__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tripod .story-card {
+    aspect-ratio: 3 / 5;
+  }
+}
+
+@media (width >= 1200px) {
+  .tripod .story-card {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+.church {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-start: var(--space-7);
+}
+
+.church__card {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.church__card > :last-child {
+  margin-block-end: 0;
+}
+
+.church__title {
+  font-size: var(--text-xl);
+}
+
+.church__card--saint {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 0;
+  background: var(--gradient-brand);
+  color: var(--color-white);
+}
+
+.church__saint {
+  margin-block-end: var(--space-2);
+  font-size: var(--text-script-md);
+  line-height: 1.1;
+}
+
+.church__saint-text {
+  color: var(--color-sky-100);
+}
+
+@media (width >= 768px) {
+  .church {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+/* ---------- Linha do tempo ---------- */
+.chronicle {
+  background: var(--color-navy-900);
+}
+
+.chronicle__head {
+  margin-block-end: var(--space-7);
+}
+
+.chronicle__list {
+  --line-x: 0.9375rem;
+
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0 0 0 var(--space-7);
+  list-style: none;
+}
+
+/* Trilho (fixo) e preenchimento laranja que "desenha" ao rolar. */
+.chronicle__line {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--line-x);
+  inline-size: 3px;
+  margin-inline-start: -1.5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-on-dark);
+}
+
+.chronicle__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--color-yellow-400), var(--color-accent));
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--color-orange-500) 60%, transparent);
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chronicle__fill {
+      transform: scaleY(0);
+      animation: chronicle-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 50svh cover calc(100% - 50svh);
+    }
+
+    .chronicle__node::before {
+      opacity: 0;
+      transform: scale(0.3);
+      animation: chronicle-light linear both;
+      animation-timeline: view();
+      animation-range: entry 55% entry 85%;
+    }
+  }
+}
+
+@keyframes chronicle-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes chronicle-light {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chronicle__item {
+  position: relative;
+}
+
+.chronicle__node {
+  position: absolute;
+  inset-block-start: var(--space-5);
+  inset-inline-start: calc(var(--line-x) - var(--space-7));
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-start: -0.75rem;
+  border: 3px solid var(--color-border-on-dark);
+  border-radius: 50%;
+  background: var(--color-navy-900);
+}
+
+/* Miolo laranja que acende quando o nó chega ao centro da tela. */
+.chronicle__node::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0.75rem var(--color-accent);
+}
+
+.chronicle__node--soon {
+  border-style: dashed;
+  border-color: var(--color-yellow-400);
+}
+
+.chronicle__card {
+  overflow: hidden;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-800);
+}
+
+.chronicle__item--origin .chronicle__card,
+.chronicle__card--soon {
+  padding: var(--space-5);
+}
+
+.chronicle__card--soon {
+  border-style: dashed;
+  border-color: var(--color-yellow-400);
+  background: color-mix(in srgb, var(--color-yellow-400) 8%, var(--color-navy-800));
+}
+
+.chronicle__photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--color-navy-700);
+}
+
+.chronicle__photo picture,
+.chronicle__photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.chronicle__body {
+  padding: var(--space-5);
+}
+
+.chronicle__card p {
+  color: var(--color-text-muted-on-dark);
+}
+
+.chronicle__card p:last-child {
+  margin-block-end: 0;
+}
+
+.chronicle__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-block-end: var(--space-2);
+  color: var(--color-sky-100);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.chronicle__card .chronicle__when {
+  color: var(--color-sky-100);
+}
+
+.chronicle__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-black);
+}
+
+.chronicle__item--origin .chronicle__tag {
+  background: var(--color-sky-200);
+}
+
+.chronicle__tag--soon {
+  background: var(--color-yellow-400);
+}
+
+.chronicle__pulse {
+  position: relative;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-navy-900);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chronicle__pulse {
+    animation: pulse-dot 2.4s ease-out infinite;
+  }
+}
+
+.chronicle__title {
+  margin-block-end: var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.chronicle__item--feature .chronicle__title {
+  font-size: var(--text-2xl);
+}
+
+.chronicle__item--feature .chronicle__title [data-count] {
+  color: var(--color-accent-on-dark);
+}
+
+.chronicle__card .button {
+  margin-block-start: var(--space-3);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chronicle__card.fx-lift:hover {
+    border-color: var(--color-accent);
+  }
+}
+
+/* Etiqueta provisória não pode cobrir o texto: sobe para fora do cartão. */
+.chronicle__card.pending-host[data-pending] {
+  padding-block-start: 0;
+}
+
+.chronicle__card--soon.pending-host[data-pending] {
+  padding-block-start: calc(var(--space-5) + 1.5rem);
+}
+
+@media (width >= 992px) {
+  .chronicle__list {
+    --line-x: 50%;
+
+    padding-inline: 0;
+    gap: var(--space-8);
+  }
+
+  .chronicle__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .chronicle__node {
+    inset-inline-start: 50%;
+    margin-inline-start: -0.75rem;
+  }
+
+  .chronicle__item .chronicle__card {
+    grid-column: 1;
+  }
+
+  .chronicle__item--feature .chronicle__card {
+    box-shadow: 0 0 0 1px var(--color-accent), 0 1.5rem 4rem color-mix(in srgb, var(--color-orange-500) 25%, transparent);
+  }
+
+  .chronicle__item:nth-child(odd) .chronicle__card {
+    grid-column: 3;
+  }
+
+  /* Os cartões da direita sobem sobre a linha anterior: o zigue-zague fica compacto. */
+  .chronicle__item:nth-child(odd) {
+    margin-block-start: -5rem;
+  }
+}
+
+/* ---------- Fundadores ---------- */
+.founders__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+/* Espaço provisório do casal (PC-19): arco com a marca do pastor até chegar a foto real. */
+.founders__photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-lg) var(--radius-lg);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, color-mix(in srgb, var(--color-orange-500) 55%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-navy-600), var(--color-navy-900));
+  color: var(--color-white);
+}
+
+.founders__photo.pending-host[data-pending] {
+  padding-block-start: 0;
+}
+
+.founders__photo[data-pending]::after {
+  inset-block-start: 22%;
+  inset-inline-start: 50%;
+  border-radius: var(--radius-sm);
+  transform: translateX(-50%);
+}
+
+.founders__mark {
+  inline-size: 38%;
+  block-size: auto;
+  aspect-ratio: 64 / 80;
+  color: color-mix(in srgb, var(--color-white) 85%, transparent);
+}
+
+.founders__caption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: var(--space-4);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.founders__names {
+  color: var(--color-navy-800);
+  font-size: var(--text-script-lg);
+}
+
+.founders__copy .button {
+  margin-block-start: var(--space-3);
+}
+
+@media (width >= 992px) {
+  .founders__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-8);
+  }
+
+  .founders__photo {
+    margin-inline: 0;
+  }
+}
+
+/* ---------- Na mídia ---------- */
+.press__grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.press__more-title {
+  margin-block: var(--space-4) var(--space-2);
+  font-weight: var(--font-weight-black);
+}
+
+.press__list {
+  margin-block: 0 var(--space-4);
+  padding-inline-start: var(--space-4);
+}
+
+.press__list li + li {
+  margin-block-start: var(--space-1);
+}
+
+.press__link a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  font-weight: var(--font-weight-black);
+}
+
+.press__player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-900);
+  box-shadow: var(--shadow-lg);
+}
+
+.press__player iframe,
+.press__player .embed-facade__frame {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.press__poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: var(--color-navy-900);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.press__poster-art,
+.press__poster-art picture,
+.press__poster-art img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.press__poster-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--color-navy-900) 92%, transparent), color-mix(in srgb, var(--color-navy-900) 35%, transparent));
+}
+
+.press__play {
+  position: relative;
+  display: grid;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.press__play-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  fill: var(--color-on-accent);
+}
+
+.press__label {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-black);
+  text-align: start;
+}
+
+.press__label-sub {
+  color: var(--color-sky-100);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.press__poster:focus-visible {
+  outline-offset: -0.5rem;
+  outline-color: var(--color-focus-on-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .press__play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    animation: flock-ring 2.4s ease-out infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .press__play {
+    transition: transform var(--motion-duration-base) var(--motion-ease-emphasized);
+  }
+
+  .press__poster:hover .press__play {
+    transform: scale(1.12);
+  }
+
+  .press__poster-art img {
+    transition: transform 900ms var(--motion-reveal-ease);
+  }
+
+  .press__poster:hover .press__poster-art img {
+    transform: scale(1.05);
+  }
+}
+
+[data-embed-error] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  color: var(--color-white);
+  text-align: center;
+}
+
+@media (width >= 992px) {
+  .press__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-8);
+  }
+}
+
+/* Slogan candidato (PC-20) em destaque tipográfico. */
+.slogan {
+  margin: var(--space-8) 0 0;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.slogan.pending-host[data-pending] {
+  padding-block-start: calc(var(--space-6) + 1.5rem);
+}
+
+.slogan__text {
+  max-inline-size: 22ch;
+  margin: 0 auto;
+  font-size: var(--text-script-md);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* ---------- Dúvidas ---------- */
+.faq {
+  max-inline-size: var(--content-narrow);
+}

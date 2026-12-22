@@ -1,0 +1,46 @@
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header" data-site-header data-module="nav">
+  <div class="site-header__bar container-site">
+    <a class="brand" href="{{page.base}}./" aria-label="Missão Católica Holy Place, início">
+      <span class="brand__mark pending-quiet" data-pending="PC-01"><svg class="brand__shepherd" aria-hidden="true" focusable="false"><use href="#i-shepherd"/></svg></span>
+      <span class="brand__text"><span class="brand__tagline">Missão Católica</span> <span class="brand__name">Holy Place</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        {{#each site.nav where="group:main"}}<li><a class="site-nav__link" href="{{page.base}}{{href}}" aria-current="{{ariaCurrent}}">{{label}}</a></li>{{/each}}
+      </ul>
+    </nav>
+    <ul class="site-header__social">
+      {{#each site.social where="tier:primary"}}<li><a class="icon-link" href="{{url}}" target="_blank" rel="noopener" aria-label="{{accessibleName}} (abre em nova aba)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#{{icon}}"/></svg></a></li>{{/each}}
+    </ul>
+    <a class="button button--primary button--sm site-header__cta" href="https://www.instagram.com/holyplacebatatais" target="_blank" rel="noopener">Avise-me pelo Instagram<span class="visually-hidden"> (abre em nova aba)</span></a>
+    <button class="site-header__menu icon-link" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="dock" data-dock>
+  <button class="dock__menu" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Menu</span></button>
+  <a class="button button--primary dock__cta" href="https://www.instagram.com/holyplacebatatais" target="_blank" rel="noopener">Avise-me pelo Instagram<span class="visually-hidden"> (abre em nova aba)</span></a>
+</div>
+
+<a class="whatsapp-float pending-quiet" data-pending="PC-10" data-module="whatsapp" href="{{site.contact.whatsapp}}" target="_blank" rel="noopener" aria-label="Falar com o Holy Place no WhatsApp (abre em nova aba)"><svg class="whatsapp-float__icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
+
+<div class="offcanvas offcanvas-bottom menu-sheet" tabindex="-1" id="menu" aria-labelledby="menu-title">
+  <div class="menu-sheet__handle" aria-hidden="true"></div>
+  <div class="offcanvas-header menu-sheet__header">
+    <h2 class="offcanvas-title menu-sheet__title" id="menu-title">Menu</h2>
+  </div>
+  <div class="offcanvas-body menu-sheet__body">
+    <nav aria-label="Menu do celular">
+      <ul class="menu-sheet__links">
+        {{#each site.nav where="group:main"}}<li><a href="{{page.base}}{{href}}" aria-current="{{ariaCurrent}}">{{label}}</a></li>{{/each}}
+      </ul>
+    </nav>
+    <h3 class="menu-sheet__label">Siga o Holy Place</h3>
+    <ul class="menu-sheet__social">
+      {{#each site.social where="tier:primary"}}<li><a class="menu-sheet__social-link" href="{{url}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#{{icon}}"/></svg><span>{{label}}</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>{{/each}}
+    </ul>
+    <button class="button button--ghost menu-sheet__close" type="button" data-bs-dismiss="offcanvas">Fechar menu</button>
+  </div>
+</div>

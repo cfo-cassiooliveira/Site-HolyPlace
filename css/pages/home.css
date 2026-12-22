@@ -1,0 +1,179 @@
+/*
+ * Home: hero e layout de cada seção.
+ * Componentes reutilizáveis ficam em css/components/.
+ */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-block-size: 100vh; /* fallback sem svh */
+  min-block-size: 100svh;
+  padding-block: calc(var(--header-h) + var(--space-6)) calc(var(--dock-h) + var(--space-5));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Fundo: foto real (LCP) sob um véu azul-marinho da marca e um brilho laranja na base. */
+.hero__bg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-navy-900), var(--color-navy-700));
+}
+
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--color-navy-900) 94%, transparent) 0%, color-mix(in srgb, var(--color-navy-900) 70%, transparent) 45%, color-mix(in srgb, var(--color-navy-900) 38%, transparent) 100%),
+    radial-gradient(ellipse 80% 45% at 50% 105%, color-mix(in srgb, var(--color-orange-500) 42%, transparent), transparent 70%);
+}
+
+.hero__inner {
+  display: grid;
+}
+
+.hero__copy {
+  max-inline-size: 40rem;
+}
+
+.hero__seal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  margin-block-end: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-yellow-400);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-navy-900) 60%, transparent);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+}
+
+.hero__seal-dot {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-yellow-400);
+}
+
+.hero__title {
+  max-inline-size: 10ch;
+  margin-block-end: var(--space-5);
+  font-size: var(--text-script-xl);
+  line-height: 1.1;
+  text-shadow: 0 4px 24px color-mix(in srgb, var(--color-navy-900) 70%, transparent);
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  margin-block-end: var(--space-4);
+  color: var(--color-sky-200);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-snug);
+}
+
+.hero__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-5);
+  margin-block-end: var(--space-5);
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+}
+
+.hero__city {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-white);
+}
+
+.hero__city .icon {
+  fill: var(--color-accent-on-dark);
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (width >= 576px) {
+  .hero__meta {
+    flex-flow: row wrap;
+    align-items: flex-end;
+  }
+
+  .hero__actions {
+    flex-flow: row wrap;
+  }
+}
+
+@media (width >= 768px) {
+  .hero {
+    align-items: center;
+  }
+}
+
+/* Celular deitado: pouca altura; o hero cresce com o conteúdo. */
+@media (height <= 500px) {
+  .hero {
+    padding-block-end: var(--space-6);
+  }
+
+  .hero__title {
+    max-inline-size: none;
+    font-size: var(--text-script-md);
+  }
+}
+
+/* Revelações vindas do lado (data-reveal="right") não podem criar rolagem horizontal antes de entrar. */
+main {
+  overflow-x: clip;
+}
+
+/*
+ * Entrada do hero só por deslocamento: sem partir de opacidade 0, o texto já aparece na primeira pintura
+ * (o subtítulo é o candidato a LCP) e o movimento continua.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro > * {
+    animation-name: hero-slide;
+  }
+}
+
+@keyframes hero-slide {
+  from {
+    transform: translate3d(0, 1.5rem, 0);
+  }
+}
+
+/* Ghost sobre o brilho laranja do hero: fundo azul garante contraste do texto branco. */
+.hero .button--ghost,
+.hero[data-surface="dark"] a.button--ghost {
+  background: color-mix(in srgb, var(--color-navy-900) 70%, transparent);
+}
+
+
+/* Celular em pé muito baixo (ex.: 320×640): afrouxar menos para o segundo botão não ficar atrás do dock. */
+@media (width < 768px) and (500px < height < 700px) {
+  .hero {
+    padding-block-start: calc(var(--header-h) + var(--space-4));
+  }
+
+  .hero__seal {
+    margin-block-end: var(--space-3);
+  }
+
+  .hero__title {
+    margin-block-end: var(--space-4);
+  }
+}

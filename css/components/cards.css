@@ -1,0 +1,400 @@
+/*
+ * Componentes de conteúdo: cards story (9:16, topo em arco), edições, singles,
+ * perfis de rede, FAQ, lista "o que esperar" e linhas fantasmas da programação.
+ * O arco (janela de igreja) é o elemento-assinatura do site.
+ */
+
+/* ---------- Card story 9:16 ---------- */
+.story-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-lg) var(--radius-lg);
+  background: var(--color-navy-700);
+  color: var(--color-white);
+  scroll-snap-align: center;
+}
+
+.story-card__art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.story-card__body {
+  position: relative;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-navy-900) 92%, transparent) 55%, transparent);
+}
+
+.story-card__kicker {
+  margin-block-end: var(--space-1);
+  color: var(--color-yellow-400);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.story-card__title {
+  margin: 0;
+  color: var(--color-white);
+  font-size: var(--text-xl);
+}
+
+.story-card__text {
+  margin-block: var(--space-2) var(--space-4);
+}
+
+/* Card de anúncio: laranja da marca, texto azul-marinho. */
+.story-card--announce {
+  justify-content: center;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  text-align: center;
+}
+
+.story-card--announce .story-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+}
+
+.story-card--announce .story-card__kicker,
+.story-card--announce .story-card__title {
+  color: var(--color-on-accent);
+}
+
+.story-card--announce .story-card__title {
+  font-size: var(--text-2xl);
+}
+
+/* ---------- O que esperar ---------- */
+.expect-list {
+  margin: 0;
+  padding-inline: 0;
+  list-style: none;
+}
+
+.expect-list__item {
+  display: flex;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.expect-list__item:first-child {
+  padding-block-start: 0;
+}
+
+.expect-list__icon {
+  inline-size: 1.5rem;
+  block-size: 2rem;
+  flex: none;
+  margin-block-start: 0.25rem;
+  color: var(--color-accent-text);
+}
+
+.expect-list h3 {
+  margin-block-end: var(--space-1);
+}
+
+.expect-list p {
+  margin: 0;
+}
+
+/* ---------- Programação (estado vazio) ---------- */
+.ghost-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-block-end: 1px dashed var(--color-navy-300);
+}
+
+.ghost-row__time {
+  min-inline-size: 4rem;
+  color: var(--color-navy-500);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-black);
+}
+
+.ghost-row__bar {
+  block-size: 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy-200);
+}
+
+.ghost-row__bar--sm { inline-size: 35%; }
+.ghost-row__bar--md { inline-size: 55%; }
+.ghost-row__bar--lg { inline-size: 70%; }
+.ghost-row__bar--xl { inline-size: 85%; }
+
+/* ---------- FAQ (details nativo) ---------- */
+.faq-item {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 3.5rem;
+  padding-block: var(--space-3);
+  color: var(--color-navy-800);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-black);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Sinal de + que vira − ao abrir (desenhado com dois traços, sem ícone externo). */
+.faq-item summary::after {
+  content: "";
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  background:
+    linear-gradient(var(--color-accent-text), var(--color-accent-text)) center / 100% 2px no-repeat,
+    linear-gradient(var(--color-accent-text), var(--color-accent-text)) center / 2px 100% no-repeat;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item__answer {
+  padding-block-end: var(--space-4);
+}
+
+.faq-item__answer p {
+  margin: 0;
+}
+
+/* ---------- Edições anteriores ---------- */
+.edition {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-md) var(--radius-md);
+  background: color-mix(in srgb, var(--color-navy-900) 55%, transparent);
+}
+
+.edition__ordinal {
+  color: var(--color-accent-on-dark);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}
+
+.edition__year {
+  color: var(--color-white);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-black);
+}
+
+.edition__stat {
+  color: var(--color-text-muted-on-dark);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Singles (música) ---------- */
+.single {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.single__cover {
+  position: relative;
+  inline-size: 100%;
+}
+
+.single__cover img {
+  position: relative;
+  z-index: 1;
+  inline-size: 78%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Disco de vinil espiando atrás da capa. */
+.single__disc {
+  position: absolute;
+  inset-block: 6%;
+  inset-inline-start: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent) 0 14%, var(--color-navy-900) 15% 30%, var(--color-navy-700) 31% 33%, var(--color-navy-900) 34% 62%, var(--color-navy-700) 63% 65%, var(--color-navy-900) 66%);
+  box-shadow: var(--shadow-md);
+}
+
+.single__info h3 {
+  margin-block-end: var(--space-1);
+  color: var(--color-white);
+}
+
+.single__info p {
+  margin: 0;
+  color: var(--color-text-muted-on-dark);
+}
+
+/* ---------- Perfis de rede (estética de perfil) ---------- */
+.profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-800);
+}
+
+.profile-card__art {
+  inline-size: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.profile-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+/* Avatar com anel em gradiente, como no perfil de uma rede social. */
+.avatar {
+  display: inline-flex;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-block: -2.25rem var(--space-3);
+  border-radius: 50%;
+  background: conic-gradient(var(--color-accent), var(--color-yellow-400), var(--color-accent));
+}
+
+.avatar__inner {
+  display: inline-flex;
+  inline-size: calc(100% - 6px);
+  block-size: calc(100% - 6px);
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-navy-800);
+  border-radius: 50%;
+  background: var(--color-navy-600);
+  color: var(--color-white);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.04em;
+}
+
+.profile-card__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: 0;
+  color: var(--color-white);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-black);
+}
+
+.profile-card__net {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  fill: var(--color-accent-on-dark);
+}
+
+.profile-card__handle {
+  margin-block-end: var(--space-3);
+  color: var(--color-text-muted-on-dark);
+  font-size: var(--text-sm);
+}
+
+.profile-card__text {
+  flex: 1;
+}
+
+.social-more {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-more__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 3.5rem;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+[data-surface="dark"] a.social-more__link {
+  color: var(--color-white);
+}
+
+@media (hover: hover) {
+  [data-surface="dark"] a.social-more__link:hover {
+    border-color: var(--color-accent-on-dark);
+    background: var(--color-navy-800);
+    color: var(--color-white);
+  }
+
+  .profile-card .button:hover {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (width >= 768px) {
+  .social-more {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Movimento de entrada no scroll (CSS puro; nunca no LCP) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

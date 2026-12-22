@@ -1,0 +1,104 @@
+/*
+ * Abertura das páginas internas: foto em tela cheia com véu da marca, trilha de navegação e h1.
+ * A foto é opcional; sem ela, o fundo é o degradê azul-marinho com o brilho da marca.
+ */
+
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-block-size: clamp(22rem, 62svh, 36rem);
+  padding-block: calc(var(--header-h) + var(--space-7)) var(--space-7);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 55% at 85% 55%, color-mix(in srgb, var(--color-orange-500) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-navy-800), var(--color-navy-900));
+  color: var(--color-white);
+}
+
+.page-hero__photo {
+  z-index: -2;
+}
+
+/* Véu: azul-marinho forte embaixo (onde fica o texto) e leve em cima, para o contraste AA do h1 e do texto. */
+.page-hero__veil {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--color-navy-900) 92%, transparent) 0%, color-mix(in srgb, var(--color-navy-900) 62%, transparent) 55%, color-mix(in srgb, var(--color-navy-900) 40%, transparent) 100%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, color-mix(in srgb, var(--color-orange-500) 30%, transparent), transparent 70%);
+}
+
+.page-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.page-hero__title {
+  max-inline-size: 14ch;
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-script-lg);
+  line-height: 1.1;
+  text-shadow: 0 4px 24px color-mix(in srgb, var(--color-navy-900) 70%, transparent);
+  text-wrap: balance;
+}
+
+.page-hero__lead {
+  max-inline-size: 38rem;
+  margin: 0;
+  color: var(--color-sky-100);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.page-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
+}
+
+/* ---------- Trilha de navegação ---------- */
+.breadcrumb-trail__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.breadcrumb-trail__list li + li::before {
+  content: "/";
+  margin-inline-end: var(--space-2);
+  color: var(--color-text-muted-on-dark);
+}
+
+.breadcrumb-trail__list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: var(--color-sky-200);
+}
+
+.breadcrumb-trail__list [aria-current="page"] {
+  color: var(--color-accent-on-dark);
+}
+
+/* ---------- Seção-esqueleto: título e espaço para a tarefa da página preencher ---------- */
+.skeleton-section__body {
+  max-inline-size: 42rem;
+  color: var(--color-navy-700);
+}
+
+@media (width >= 768px) {
+  .page-hero__title {
+    max-inline-size: 18ch;
+  }
+}

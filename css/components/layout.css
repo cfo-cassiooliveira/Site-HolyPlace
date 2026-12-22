@@ -1,0 +1,266 @@
+/*
+ * Layout base do site: container, seções, botões e utilitários.
+ * Depende de tokens.css e base.css; carregado depois do Bootstrap.
+ */
+
+/* Sprite SVG inline: fora da tela e sem ocupar espaço. */
+.sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+/* Container do site: --content-max (rem, acompanha a escala acima de 1920 px) + gutter e área segura. */
+.container-site {
+  inline-size: 100%;
+  max-inline-size: calc(var(--content-max) + 2 * var(--space-gutter));
+  margin-inline: auto;
+  padding-inline: max(var(--space-gutter), env(safe-area-inset-left)) max(var(--space-gutter), env(safe-area-inset-right));
+}
+
+.skip-link {
+  position: fixed;
+  z-index: var(--z-toast);
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow-400);
+  color: var(--color-navy-900);
+  font-weight: var(--font-weight-black);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: none; /* aparece na hora ao receber foco; sem animação residual no movimento reduzido */
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* O <main> recebe foco só pelo link de salto (tabindex -1); contorno em volta da página inteira seria ruído. */
+main[tabindex="-1"]:focus-visible {
+  outline: 0;
+}
+
+/* ---------- Seções ---------- */
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+}
+
+.section--light {
+  background: var(--color-bg);
+}
+
+.section--soft {
+  background: var(--color-surface-soft);
+}
+
+.section--darkest {
+  background: var(--color-navy-900);
+}
+
+.section--gradient {
+  background: var(--gradient-brand);
+}
+
+/* Faixa final em laranja da marca: texto azul-marinho (nunca branco sobre o laranja). */
+.section--cta {
+  --bs-heading-color: var(--color-on-accent);
+  --color-focus: var(--color-navy-900);
+
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  overflow: hidden;
+}
+
+.lead {
+  max-inline-size: 38rem;
+  margin-block-end: var(--space-5);
+  color: var(--color-navy-600);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+[data-surface="dark"] .lead {
+  color: var(--color-text-muted-on-dark);
+}
+
+/* Chamada final (CTA) compartilhada pelas páginas. */
+.cta {
+  text-align: center;
+}
+
+.cta__title {
+  margin-inline: auto;
+  font-size: var(--text-script-lg);
+}
+
+.cta__lead {
+  margin-inline: auto;
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.section--cta .lead {
+  color: var(--color-on-accent);
+}
+
+/* ---------- Botões (alvo ≥ 44 px) ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard), background-color var(--motion-duration-base) var(--motion-ease-standard), box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button--primary,
+[data-surface="dark"] a.button--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.button--dark,
+[data-surface="dark"] a.button--dark {
+  background: var(--color-navy-900);
+  color: var(--color-text-on-dark);
+}
+
+.button--ghost,
+[data-surface="dark"] a.button--ghost {
+  border-color: var(--color-border-on-dark);
+  background: transparent;
+  color: var(--color-text-on-dark);
+}
+
+.button--outline {
+  border-color: var(--color-navy-700);
+  background: transparent;
+  color: var(--color-navy-800);
+}
+
+.button--sm {
+  padding-inline: var(--space-4);
+}
+
+.button--lg {
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+}
+
+.button--block {
+  inline-size: 100%;
+}
+
+.section--cta .button--ghost,
+.section--cta[data-surface="dark"] a.button--ghost {
+  border-color: var(--color-navy-900);
+  color: var(--color-navy-900);
+}
+
+@media (hover: hover) {
+  .button--primary:hover,
+  [data-surface="dark"] a.button--primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  .button--dark:hover,
+  [data-surface="dark"] a.button--dark:hover {
+    background: var(--color-navy-700);
+    color: var(--color-text-on-dark);
+  }
+
+  .button--ghost:hover,
+  [data-surface="dark"] a.button--ghost:hover {
+    border-color: var(--color-white);
+    color: var(--color-white);
+  }
+
+  .button--outline:hover {
+    background: var(--color-navy-800);
+    color: var(--color-white);
+  }
+
+  .section--cta .button--ghost:hover,
+  .section--cta[data-surface="dark"] a.button--ghost:hover {
+    background: var(--color-navy-900);
+    color: var(--color-white);
+  }
+}
+
+/* ---------- Ícones ---------- */
+.icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  fill: currentcolor;
+}
+
+.icon--sm {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .icon-link:hover {
+    background: color-mix(in srgb, var(--color-white) 14%, transparent);
+    color: var(--color-white);
+  }
+}
+
+/* ---------- Conteúdo provisório ---------- */
+
+/* Reserva o espaço da etiqueta amarela (base.css) sem mexer no layout final: some com o atributo. */
+.pending-host[data-pending] {
+  padding-block-start: 1.75rem;
+}
+
+/* Controles pequenos (ícone, botão flutuante): mantém o atributo para o check:release, sem etiqueta. */
+.pending-quiet[data-pending] {
+  outline: 0;
+}
+
+.pending-quiet[data-pending]::after {
+  content: none;
+}

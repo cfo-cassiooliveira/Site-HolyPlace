@@ -1,0 +1,917 @@
+/*
+ * Galeria e vídeos: mosaico de fotos com filtro de álbuns, lightbox, vídeo em destaque e cartões verticais.
+ * Movimento: só transform e opacity; tudo desliga com prefers-reduced-motion e nada some sem JS.
+ */
+
+/* ---------- Fotos: introdução e barra de filtros ---------- */
+.gallery-intro {
+  margin-block-end: var(--space-5);
+}
+
+.gallery__bar {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+  padding-block: var(--space-3);
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gallery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-navy-700);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-navy-800);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+  line-height: 1.2;
+  transition: background-color var(--motion-duration-base) var(--motion-ease-standard), color var(--motion-duration-base) var(--motion-ease-standard), border-color var(--motion-duration-base) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.gallery-chip:active {
+  transform: scale(0.96);
+}
+
+.gallery-chip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.gallery-chip__count {
+  display: inline-block;
+  min-inline-size: 1.6em;
+  padding-inline: 0.45em;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy-100);
+  color: var(--color-navy-800);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.gallery-chip[aria-pressed="true"] .gallery-chip__count {
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+@media (hover: hover) {
+  .gallery-chip[aria-pressed="false"]:hover {
+    background: var(--color-navy-800);
+    color: var(--color-white);
+  }
+}
+
+.gallery__status {
+  margin: 0;
+  color: var(--color-navy-700);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Barra fixa sob o cabeçalho só onde cabe numa linha e sobra altura. */
+@media (width >= 1200px) and (height >= 600px) {
+  .gallery__bar {
+    position: sticky;
+    z-index: var(--z-raised);
+    inset-block-start: calc(var(--header-h) - 0.5rem);
+    margin-inline: calc(var(--space-3) * -1);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* ---------- Mosaico (colunas: cada foto mantém a proporção original) ---------- */
+.gallery-grid {
+  columns: 2;
+  column-gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-tile {
+  margin-block-end: var(--space-3);
+  border-radius: var(--radius-md);
+  break-inside: avoid;
+  background: var(--color-navy-100);
+}
+
+.gallery-tile__link,
+.gallery-tile__link:hover,
+.gallery-tile__link:focus-visible {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  isolation: isolate;
+}
+
+.gallery-tile__img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transition: transform 900ms var(--motion-reveal-ease);
+}
+
+/* Véu da marca: azul-marinho embaixo, brilho laranja no canto; legenda sobe com a foto. */
+.gallery-tile__veil {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-3);
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--color-navy-900) 88%, transparent) 0%, color-mix(in srgb, var(--color-navy-900) 30%, transparent) 55%, transparent 100%),
+    radial-gradient(ellipse 90% 70% at 100% 0%, color-mix(in srgb, var(--color-orange-500) 55%, transparent), transparent 70%);
+  transition: opacity var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.gallery-tile__caption {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-snug);
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--color-navy-900) 70%, transparent);
+  transition: transform var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+/* Ícone de ampliar feito em CSS (círculo com "+"). */
+.gallery-tile__zoom {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  transition: transform var(--motion-duration-slow) var(--motion-ease-emphasized);
+}
+
+.gallery-tile__zoom::before,
+.gallery-tile__zoom::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0.9rem;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy-900);
+  transform: translate(-50%, -50%);
+}
+
+.gallery-tile__zoom::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.gallery-tile__link:focus-visible {
+  outline-offset: -3px;
+}
+
+/*
+ * A legenda só "surge" no hover em quem tem ponteiro e aceita movimento.
+ * Em toque, movimento reduzido e foco por teclado ela fica sempre visível.
+ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-tile__veil {
+    opacity: 0;
+  }
+
+  .gallery-tile__caption {
+    transform: translate3d(0, 0.75rem, 0);
+  }
+
+  .gallery-tile__zoom {
+    transform: scale(0.6);
+  }
+
+  .gallery-tile__link:hover .gallery-tile__veil,
+  .gallery-tile__link:focus-visible .gallery-tile__veil,
+  .gallery-tile__link:focus-within .gallery-tile__veil {
+    opacity: 1;
+  }
+
+  .gallery-tile__link:hover .gallery-tile__caption,
+  .gallery-tile__link:hover .gallery-tile__zoom,
+  .gallery-tile__link:focus-visible .gallery-tile__caption,
+  .gallery-tile__link:focus-visible .gallery-tile__zoom {
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-tile__link:hover .gallery-tile__img {
+    transform: scale(1.08);
+  }
+}
+
+/* Troca de filtro: as fotos saem e a nova leva entra em cascata. */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-tile {
+    transition: opacity 200ms var(--motion-ease-exit), transform 200ms var(--motion-ease-exit);
+  }
+
+  .gallery-grid[data-state="leaving"] .gallery-tile {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  .gallery-grid[data-state="entering"] .gallery-tile:not([hidden]) {
+    animation: gallery-enter 600ms var(--motion-reveal-ease) var(--enter-delay, 0ms) both;
+  }
+}
+
+@keyframes gallery-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0) scale(0.94);
+  }
+}
+
+/* ---------- Nota do álbum completo ---------- */
+.gallery-more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block-start: var(--space-7);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-50);
+}
+
+.gallery-more__title {
+  margin: 0;
+}
+
+.gallery-more__text {
+  margin: 0;
+  color: var(--color-navy-700);
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox__content {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox.fade .modal-dialog {
+    transform: scale(0.94);
+    transition: transform 380ms var(--motion-reveal-ease);
+  }
+
+  .lightbox.show .modal-dialog {
+    transform: none;
+  }
+}
+
+.lightbox__figure {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: var(--space-8) var(--space-4) var(--space-4);
+}
+
+.lightbox__image {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: calc(100svh - 11rem);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox__image {
+    transition: opacity 360ms var(--motion-ease-standard), transform 480ms var(--motion-reveal-ease);
+  }
+}
+
+.lightbox__image[data-state="loading"] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.lightbox__image[data-state="error"] {
+  display: none;
+}
+
+.lightbox__error {
+  display: none;
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.lightbox__image[data-state="error"] + .lightbox__error {
+  display: block;
+}
+
+.lightbox__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
+  max-inline-size: 48rem;
+  text-align: center;
+}
+
+.lightbox__caption {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.lightbox__counter {
+  color: var(--color-yellow-400);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+}
+
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-white) 16%, transparent);
+  color: var(--color-white);
+  transition: background-color var(--motion-duration-base) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.lightbox__close {
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+}
+
+.lightbox__nav {
+  inset-block-start: calc(50% - 1.5rem);
+}
+
+.lightbox__nav[hidden] {
+  display: none;
+}
+
+.lightbox__nav--prev {
+  inset-inline-start: var(--space-2);
+}
+
+.lightbox__nav--next {
+  inset-inline-end: var(--space-2);
+}
+
+.lightbox__close:active,
+.lightbox__nav:active {
+  transform: scale(0.92);
+}
+
+.lightbox__icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lightbox :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+@media (hover: hover) {
+  .lightbox__close:hover,
+  .lightbox__nav:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}
+
+/* ---------- Vídeos ---------- */
+.videos {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 40% at 100% 0%, color-mix(in srgb, var(--color-orange-500) 22%, transparent), transparent 70%),
+    var(--color-navy-900);
+}
+
+.videos__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-block-end: var(--space-6);
+}
+
+.videos__head .lead {
+  margin-block-end: 0;
+}
+
+.videos__subtitle {
+  margin-block: var(--space-8) var(--space-4);
+}
+
+/* Fachada do YouTube (módulo embed-facade): pôster local, nenhum terceiro antes do toque. */
+.embed-facade {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-800);
+  box-shadow: var(--shadow-lg);
+}
+
+.embed-facade__trigger {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  text-align: start;
+}
+
+.embed-facade__poster {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--motion-reveal-ease);
+}
+
+.embed-facade__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--color-navy-900) 85%, transparent) 0%, color-mix(in srgb, var(--color-navy-900) 25%, transparent) 60%);
+}
+
+.embed-facade__play,
+.video-card__play,
+.reel__play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-accent);
+  transform: translate(-50%, -50%);
+  transition: transform var(--motion-duration-slow) var(--motion-ease-emphasized);
+}
+
+/* Triângulo de "tocar" desenhado com bordas. */
+.embed-facade__play::after,
+.video-card__play::after,
+.reel__play::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 54%;
+  border-block: 0.7rem solid transparent;
+  border-inline-start: 1.15rem solid var(--color-navy-900);
+  transform: translate(-50%, -50%);
+}
+
+.embed-facade__label {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline-start: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+  text-shadow: 0 1px 8px var(--color-navy-900);
+}
+
+.embed-facade__frame {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.embed-facade[data-embed-state="loading"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(50% - 1.25rem);
+  inset-inline-start: calc(50% - 1.25rem);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 4px solid var(--color-navy-300);
+  border-block-start-color: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .embed-facade[data-embed-state="loading"]::before {
+    animation: gallery-spin 800ms linear infinite;
+  }
+}
+
+@keyframes gallery-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.embed-facade [data-embed-error] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.embed-facade [data-embed-error] p {
+  margin-inline: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .embed-facade__trigger:hover .embed-facade__poster {
+    transform: scale(1.05);
+  }
+
+  .embed-facade__trigger:hover .embed-facade__play {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
+
+.embed-facade__trigger:focus-visible {
+  outline-offset: -6px;
+}
+
+/* Destaque: player grande e texto ao lado a partir do tablet paisagem. */
+.featured {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.featured__kicker {
+  margin-block-end: var(--space-2);
+  color: var(--color-yellow-400);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+}
+
+.featured__title {
+  font-size: var(--text-3xl);
+}
+
+.featured__copy .button {
+  margin-block-start: var(--space-2);
+}
+
+/* Cartões provisórios que levam ao canal. */
+.video-list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.videos a.video-card__link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-800);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.video-card__cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.video-card__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--motion-reveal-ease);
+}
+
+.video-card__play {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+
+.video-card__badge {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow-400);
+  color: var(--color-navy-900);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-black);
+}
+
+.video-card__body {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.video-card__title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-snug);
+}
+
+.video-card__meta {
+  color: var(--color-text-muted-on-dark);
+  font-size: var(--text-sm);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .video-card {
+    transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+  }
+
+  .video-card:hover {
+    transform: translate3d(0, -0.35rem, 0);
+  }
+
+  .video-card__link:hover .video-card__img {
+    transform: scale(1.06);
+  }
+
+  .video-card__link:hover .video-card__play {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
+
+/* ---------- Cartões verticais (estilo stories e reels) ---------- */
+.reels-block__text {
+  color: var(--color-text-muted-on-dark);
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.videos a.reel__link {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-800);
+  color: var(--color-white);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.reel__img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--motion-reveal-ease);
+}
+
+.reel__veil {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--color-navy-900) 92%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-navy-900) 60%, transparent) 0%, transparent 25%);
+}
+
+.reel__top {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+/* Anel de "story": degradê laranja e amarelo ao redor do ícone da rede. */
+.reel__ring {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 3px solid transparent;
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(var(--color-navy-900), var(--color-navy-900)) padding-box,
+    linear-gradient(135deg, var(--color-yellow-400), var(--color-orange-500)) border-box;
+}
+
+.reel__ring .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.reel__handle {
+  display: none;
+  overflow: hidden;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-black);
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 6px var(--color-navy-900);
+  white-space: nowrap;
+}
+
+@container (min-width: 13rem) {
+  .reel__handle {
+    display: block;
+  }
+}
+
+.reel__play {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  background: color-mix(in srgb, var(--color-navy-900) 55%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.reel__play::after {
+  border-inline-start-color: var(--color-white);
+}
+
+.reel__bottom {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline: var(--space-3);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.reel__title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-snug);
+}
+
+.reel__cta {
+  color: var(--color-yellow-400);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-black);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reel {
+    transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+  }
+
+  .reel:hover {
+    transform: translate3d(0, -0.35rem, 0);
+  }
+
+  .reel__link:hover .reel__img {
+    transform: scale(1.08);
+  }
+
+  .reel__link:hover .reel__play {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
+
+/* ---------- Telas maiores ---------- */
+@media (width >= 576px) {
+  .video-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 768px) {
+  .gallery-grid {
+    columns: 3;
+    column-gap: var(--space-4);
+  }
+
+  .gallery-tile {
+    margin-block-end: var(--space-4);
+  }
+
+  .gallery-more {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+  }
+
+  .gallery-more__title {
+    flex-basis: 100%;
+  }
+
+  .gallery-more__text {
+    flex: 1 1 18rem;
+  }
+
+  .videos__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .reels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .lightbox__figure {
+    padding-inline: 5rem;
+  }
+
+  .lightbox__nav--prev {
+    inset-inline-start: var(--space-4);
+  }
+
+  .lightbox__nav--next {
+    inset-inline-end: var(--space-4);
+  }
+}
+
+@media (width >= 992px) {
+  .featured {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}
+
+@media (width >= 1200px) {
+  .gallery__bar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .gallery-grid {
+    columns: 4;
+  }
+}
+
+@media (width >= 1920px) {
+  .gallery-grid {
+    columns: 5;
+  }
+}
+
+/* Mobile paisagem: a legenda do lightbox divide a altura curta com a foto. */
+@media (height <= 480px) {
+  .lightbox__image {
+    max-block-size: calc(100svh - 6rem);
+  }
+
+  .lightbox__figure {
+    padding-block-start: var(--space-4);
+  }
+}

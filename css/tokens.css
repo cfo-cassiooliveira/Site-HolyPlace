@@ -1,0 +1,189 @@
+/*
+ * Design tokens do site Holy Place.
+ * Únicos lugares com cores hexadecimais do projeto (ver .stylelintrc.json).
+ *
+ * PC-01: os valores de marca abaixo são PROPOSTOS a partir da descrição do logo
+ * (azul-marinho + laranja + branco). Serão ajustados quando o logo vetorial chegar;
+ * o teste tests/unit/tokens-contrast.test.mjs garante que o ajuste continue acessível.
+ *
+ * Regra de contraste do laranja da marca (--color-orange-500):
+ *   - serve de FUNDO com texto azul-marinho, ou de texto GRANDE sobre azul-marinho;
+ *   - branco sobre ele NÃO atinge 4,5:1 e é proibido como texto;
+ *   - texto laranja sobre fundo claro usa --color-accent-text (laranja escurecido).
+ *
+ * Breakpoints não podem ser lidos via var() em @media; os valores abaixo são a
+ * referência única e os arquivos de componentes repetem os números literais.
+ */
+:root {
+  /* ---------- Cores: azul-marinho (principal) ---------- */
+  --color-navy-50: #eef2fa;
+  --color-navy-100: #d9e2f3;
+  --color-navy-200: #b3c4e6;
+  --color-navy-300: #8099cc;
+  --color-navy-400: #4d6ba8;
+  --color-navy-500: #2a4a8a;
+  --color-navy-600: #1b3873;
+  --color-navy-700: #132a5a;
+  --color-navy-800: #0d1e44;
+  --color-navy-900: #08142e;
+
+  /* ---------- Cores: laranja (destaque) ---------- */
+  --color-orange-50: #fff3ea;
+  --color-orange-100: #ffe2cc;
+  --color-orange-200: #ffc399;
+  --color-orange-300: #ffa066;
+  --color-orange-400: #ff8a3d;
+  --color-orange-500: #f47321; /* laranja da marca (PC-01) */
+  --color-orange-600: #d45a0f;
+  --color-orange-700: #b04806;
+  --color-orange-800: #8a3a06;
+  --color-orange-900: #5e2704;
+
+  /* ---------- Cores: azul celeste (fundos suaves) ---------- */
+  --color-sky-50: #f2f8fe;
+  --color-sky-100: #e3f0fc;
+  --color-sky-200: #c9e2f8;
+  --color-sky-300: #a3cdf2;
+
+  /* ---------- Cores: amarelo (uso pontual) ---------- */
+  --color-yellow-300: #ffe27a;
+  --color-yellow-400: #ffd23f;
+  --color-yellow-500: #ffc20e;
+  --color-yellow-800: #6e5400;
+
+  /* ---------- Cores: neutros ---------- */
+  --color-white: #fff;
+  --color-offwhite: #faf9f6;
+  --color-gray-500: #5b6785;
+
+  /* ---------- Cores: semânticas ---------- */
+  --color-success: #1b7342;
+  --color-success-bg: #e4f5ec;
+  --color-warning: #6e5400;
+  --color-warning-bg: #fff4cc;
+  --color-error: #b3261e;
+  --color-error-bg: #fdeceb;
+  --color-info: var(--color-navy-500);
+  --color-info-bg: var(--color-sky-100);
+
+  /* ---------- Cores: papéis (use estes nos componentes) ---------- */
+  --color-bg: var(--color-offwhite);
+  --color-surface: var(--color-white);
+  --color-surface-soft: var(--color-sky-100);
+  --color-surface-dark: var(--color-navy-800);
+  --color-text: var(--color-navy-900);
+  --color-text-muted: var(--color-gray-500);
+  --color-text-on-dark: var(--color-white);
+  --color-text-muted-on-dark: var(--color-navy-200);
+  --color-link: var(--color-navy-500);
+  --color-link-hover: var(--color-navy-700);
+  --color-link-on-dark: var(--color-sky-200);
+  --color-link-hover-on-dark: var(--color-white);
+  --color-border: var(--color-navy-200);
+  --color-border-on-dark: var(--color-navy-400);
+
+  /* Laranja: variantes de fundo e de texto */
+  --color-accent: var(--color-orange-500); /* fundo/preenchimento; texto sobre ele é azul-marinho */
+  --color-accent-hover: var(--color-orange-400);
+  --color-accent-active: var(--color-orange-600);
+  --color-on-accent: var(--color-navy-900);
+  --color-accent-text: var(--color-orange-700); /* texto laranja sobre fundo claro */
+  --color-accent-on-dark: var(--color-orange-400); /* texto laranja grande/negrito sobre azul-marinho */
+
+  /* Foco: contorno de 3 px, ≥ 3:1 em cada tipo de fundo */
+  --color-focus: var(--color-navy-700);
+  --color-focus-on-dark: var(--color-yellow-400);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+
+  /* Gradiente sutil azul-marinho → laranja (seções de destaque) */
+  --gradient-brand-start: var(--color-navy-800);
+  --gradient-brand-mid: var(--color-navy-600);
+  --gradient-brand-end: var(--color-orange-700); /* pior ponto para texto branco; testado */
+  --gradient-brand: linear-gradient(135deg, var(--gradient-brand-start) 0%, var(--gradient-brand-mid) 55%, var(--gradient-brand-end) 100%);
+
+  /* ---------- Tipografia ---------- */
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --font-script: "Kaushan Script", "Kaushan Script Fallback", "Segoe Script", "Brush Script MT", cursive;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+
+  /* Escala fluida: do celular de 320 px (1,25 de razão) ao desktop de 1440 px */
+  --text-xs: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* corpo ≥ 16 px */
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-3xl: clamp(2.125rem, 1.6rem + 2.6vw, 3.75rem);
+  --text-4xl: clamp(2.5rem, 1.7rem + 4vw, 5rem);
+
+  /* Script (títulos afetivos): sempre ≥ 32 px */
+  --text-script-md: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --text-script-lg: clamp(2.5rem, 1.7rem + 4vw, 5.5rem);
+  --text-script-xl: clamp(3rem, 1.8rem + 6vw, 8rem);
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --tracking-caps: 0.06em; /* chamadas em caixa alta */
+  --tracking-tight: -0.02em;
+
+  /* ---------- Espaçamento (base 4/8 px, fluido nos maiores) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(3rem, 2rem + 5vw, 7rem); /* respiro vertical entre seções */
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem); /* margem lateral */
+
+  /* ---------- Raio ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 2.5rem;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras (tingidas de azul-marinho) ---------- */
+  --shadow-sm: 0 1px 2px rgb(8 20 46 / 12%), 0 1px 3px rgb(8 20 46 / 8%);
+  --shadow-md: 0 6px 16px rgb(8 20 46 / 14%), 0 2px 4px rgb(8 20 46 / 8%);
+  --shadow-lg: 0 18px 40px rgb(8 20 46 / 22%), 0 4px 10px rgb(8 20 46 / 10%);
+  --shadow-accent: 0 8px 24px rgb(244 115 33 / 38%);
+
+  /* ---------- Camadas ---------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100; /* CTA fixo, cabeçalho */
+  --z-float: 200; /* WhatsApp flutuante */
+  --z-overlay: 300; /* menu Offcanvas, backdrop */
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ---------- Breakpoints (referência; ver nota no topo) ---------- */
+  --bp-sm: 576px;
+  --bp-md: 768px;
+  --bp-lg: 992px;
+  --bp-xl: 1200px;
+  --bp-xxl: 1400px;
+  --bp-wide: 1920px;
+  --bp-ultra: 2560px;
+
+  /* ---------- Larguras ---------- */
+  --content-max: 80rem; /* 1280 px; cresce junto com o html em telas grandes */
+  --content-narrow: 56rem;
+  --text-max: 70ch;
+  --touch-target: 2.75rem; /* alvo de toque ≥ 44 px (WCAG 2.5.5 como meta; AA exige 24 px) */
+
+  /* ---------- Movimento ---------- */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 220ms;
+  --motion-duration-slow: 480ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}

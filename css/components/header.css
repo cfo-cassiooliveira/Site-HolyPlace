@@ -1,0 +1,423 @@
+/*
+ * Navegação: cabeçalho fixo que compacta, dock do celular (zona do polegar),
+ * menu em folha inferior (Offcanvas do Bootstrap) e WhatsApp flutuante.
+ */
+
+:root {
+  --header-h: 4rem;
+  --dock-h: calc(3.5rem + max(0.75rem, env(safe-area-inset-bottom)) + 0.75rem);
+}
+
+/* Sentinela no topo da página: quando sai da tela, o cabeçalho compacta (js/modules/nav.js). */
+.scroll-sentinel {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1.5rem;
+  pointer-events: none;
+}
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  --color-focus: var(--color-focus-on-dark);
+
+  position: fixed;
+  z-index: var(--z-sticky);
+  inset-block-start: 0;
+  inset-inline: 0;
+  color: var(--color-white);
+  transition: background-color var(--motion-duration-base) var(--motion-ease-standard), box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.site-header.is-compact {
+  background: color-mix(in srgb, var(--color-navy-900) 94%, transparent);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: var(--header-h);
+  padding-block-start: env(safe-area-inset-top);
+  transition: min-block-size var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.site-header.is-compact .site-header__bar {
+  min-block-size: 3.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Símbolo do Bom Pastor + escrita manuscrita, como na marca da missão (provisório até o logo oficial, PC-01). */
+.brand__mark {
+  display: inline-flex;
+  color: var(--color-white);
+}
+
+.brand__shepherd {
+  inline-size: 2.4rem;
+  block-size: 3rem;
+}
+
+.brand__text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand__tagline {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand__name {
+  color: var(--color-accent-on-dark);
+  font-family: var(--font-script);
+  font-size: var(--text-xl);
+  white-space: nowrap;
+}
+
+/* Mobile: só a marca; navegação, redes e CTA ficam no dock e na folha de menu. */
+.site-nav,
+.site-header__social,
+.site-header__cta {
+  display: none;
+}
+
+.site-header__menu {
+  display: none;
+  margin-inline-start: auto;
+  background: color-mix(in srgb, var(--color-white) 12%, transparent);
+}
+
+.site-header__menu .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+/* Celular deitado: pouca altura, então o menu sobe para o cabeçalho e o dock some. */
+@media (width <= 991.98px) and (height <= 500px) {
+  .site-header__menu {
+    display: inline-flex;
+  }
+
+  .dock {
+    display: none;
+  }
+}
+
+@media (width >= 992px) {
+  .site-nav,
+  .site-header__social,
+  .site-header__cta {
+    display: flex;
+  }
+
+  .site-nav {
+    margin-inline: auto;
+  }
+
+  .site-nav__list,
+  .site-header__social {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--color-white);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+}
+
+@media (width >= 992px) and (hover: hover) {
+  .site-nav__link:hover {
+    background: color-mix(in srgb, var(--color-white) 14%, transparent);
+    color: var(--color-white);
+  }
+}
+
+/* ---------- Dock do celular ---------- */
+.dock {
+  --color-focus: var(--color-focus-on-dark);
+
+  position: fixed;
+  z-index: var(--z-sticky);
+  inset-block-end: max(0.75rem, env(safe-area-inset-bottom));
+  inset-inline-start: max(0.75rem, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: calc(100% - max(0.75rem, env(safe-area-inset-left)) - max(0.75rem, env(safe-area-inset-right)));
+  padding: 0.375rem;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-navy-900) 94%, transparent);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+}
+
+.dock__menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-4) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy-600);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+}
+
+.dock__menu .icon {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+}
+
+/* O CTA do dock só aparece depois que o CTA do hero sai da tela (sem duplicar). */
+.dock__cta {
+  max-inline-size: 0;
+  padding-inline: 0;
+  border-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  transition: max-inline-size var(--motion-duration-slow) var(--motion-ease-standard), padding var(--motion-duration-slow) var(--motion-ease-standard), opacity var(--motion-duration-base) var(--motion-ease-standard), visibility 0s var(--motion-duration-slow);
+}
+
+[data-past-hero] .dock__cta {
+  max-inline-size: 20rem;
+  padding-inline: var(--space-4);
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (width >= 992px) {
+  .dock {
+    display: none;
+  }
+}
+
+/* ---------- WhatsApp flutuante ---------- */
+.whatsapp-float {
+  position: fixed;
+  z-index: var(--z-float);
+  inset-block-end: calc(var(--dock-h) + 0.5rem);
+  inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem);
+  transition: opacity var(--motion-duration-base) var(--motion-ease-standard), transform var(--motion-duration-base) var(--motion-ease-standard), visibility 0s var(--motion-duration-base);
+}
+
+/* Anel de foco em duas cores: aparece sobre fundo claro e escuro. */
+.whatsapp-float:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-white);
+  box-shadow: 0 0 0 calc(var(--focus-ring-width) + 3px) var(--color-navy-900);
+}
+
+.whatsapp-float__icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentcolor;
+}
+
+[data-past-hero] .whatsapp-float {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Com o menu aberto ou o rodapé (que já tem o WhatsApp) na tela, o botão flutuante some. */
+[data-menu-open] .whatsapp-float,
+[data-footer-visible] .whatsapp-float {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem);
+}
+
+@media (width <= 991.98px) and (height <= 500px) {
+  .whatsapp-float {
+    inset-block-end: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (width >= 992px) {
+  .whatsapp-float {
+    display: none;
+  }
+}
+
+/* ---------- Menu: folha inferior (Offcanvas) ---------- */
+.menu-sheet {
+  --bs-offcanvas-bg: var(--color-navy-900);
+  --bs-offcanvas-color: var(--color-white);
+  --bs-offcanvas-border-width: 0;
+  --bs-offcanvas-height: auto;
+  --bs-offcanvas-padding-x: var(--space-5);
+  --bs-offcanvas-padding-y: var(--space-4);
+  --color-focus: var(--color-focus-on-dark);
+
+  inset-inline: 0;
+  max-block-size: 90dvh;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  border-start-start-radius: var(--radius-xl);
+  border-start-end-radius: var(--radius-xl);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+.menu-sheet__handle {
+  inline-size: 3rem;
+  block-size: 0.3125rem;
+  margin: var(--space-3) auto 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-on-dark);
+}
+
+.menu-sheet__header {
+  padding-block-end: 0;
+}
+
+.menu-sheet__title {
+  margin: 0;
+  color: var(--color-white);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-black);
+}
+
+.menu-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block-end: max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+.menu-sheet__links,
+.menu-sheet__social {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-sheet__links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 3.25rem;
+  border-block-end: 1px solid var(--color-border-on-dark);
+  color: var(--color-white);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-black);
+  text-decoration: none;
+}
+
+.menu-sheet__links a[aria-current="page"] {
+  color: var(--color-accent-on-dark);
+}
+
+.menu-sheet__label {
+  margin: 0;
+  color: var(--color-text-muted-on-dark);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.menu-sheet__social {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.menu-sheet__social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-block-size: 4.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-navy-700);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.menu-sheet__social-link .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.menu-sheet__close {
+  inline-size: 100%;
+}
+
+@media (width >= 992px) {
+  .menu-sheet {
+    display: none;
+  }
+}
+
+/* Entre 992 e 1199 px não cabe tudo em uma linha: os ícones de redes saem (continuam no rodapé e na seção de redes) para o CTA ficar sempre à mão. */
+@media (width >= 992px) {
+  .site-nav__link,
+  .site-header__cta {
+    white-space: nowrap;
+  }
+}
+
+@media (992px <= width < 1200px) {
+  .site-header__social {
+    display: none;
+  }
+
+  .site-nav__link {
+    padding-inline: var(--space-2);
+  }
+}
+
+/* Celular deitado: o menu fica no cabeçalho (regra depois da definição base do dock). */
+@media (width < 992px) and (height <= 500px) {
+  .dock {
+    display: none;
+  }
+}

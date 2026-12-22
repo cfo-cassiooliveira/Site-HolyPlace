@@ -1,0 +1,105 @@
+/*
+ * Rodapé compartilhado (partials/footer.html).
+ */
+
+.site-footer {
+  padding-block: var(--space-7) calc(var(--dock-h) + 4rem);
+  background: var(--color-navy-900);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 colunas já no celular: lista curta de links */
+  gap: var(--space-6);
+}
+
+.site-footer .brand--footer {
+  margin-block-end: var(--space-3);
+}
+
+.site-footer__sign {
+  margin: 0;
+  color: var(--color-accent-on-dark);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-black);
+}
+
+.site-footer__small {
+  margin: 0;
+  color: var(--color-text-muted-on-dark);
+}
+
+.site-footer__title {
+  margin-block-end: var(--space-3);
+  color: var(--color-white);
+  font-size: var(--text-base);
+}
+
+.site-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  color: var(--color-sky-200);
+  text-decoration: none;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border-on-dark);
+}
+
+.site-footer__legal {
+  max-inline-size: none;
+  margin: 0;
+  color: var(--color-text-muted-on-dark);
+  font-size: var(--text-sm);
+}
+
+.motion-toggle {
+  gap: var(--space-2);
+}
+
+.motion-toggle[hidden] {
+  display: none;
+}
+
+@media (width >= 992px) {
+  .site-footer {
+    padding-block-end: var(--space-6);
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+}
+
+@media (width <= 991.98px) and (height <= 500px) {
+  .site-footer {
+    padding-block-end: 5rem;
+  }
+}
+
+.site-footer__brand,
+.site-footer__contact {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 992px) {
+  .site-footer__brand,
+  .site-footer__contact {
+    grid-column: auto;
+  }
+}

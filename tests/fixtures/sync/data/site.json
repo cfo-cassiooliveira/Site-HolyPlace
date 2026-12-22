@@ -1,0 +1,15 @@
+{
+  "url": "https://example.test",
+  "name": "Missão <Teste> & Cia",
+  "org": { "@type": "Organization", "name": "Missão", "description": "</script><script>alert(1)</script>", "sameAs": ["https://example.test/ig"] },
+  "pages": {
+    "index.html": { "title": "Início", "lastmod": "2026-12-22" },
+    "about/index.html": { "title": "Sobre" },
+    "404.html": { "title": "Não encontrada", "noindex": true }
+  },
+  "social": [
+    { "id": "instagram", "label": "Instagram", "url": "https://example.test/ig?a=1&b=2", "tier": "primary" },
+    { "id": "spotify", "label": "Spotify", "url": "https://example.test/sp", "tier": "secondary" },
+    { "id": "tiktok", "label": "TikTok", "url": "https://example.test/tt", "tier": "primary" }
+  ]
+}

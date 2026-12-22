@@ -1,0 +1,23 @@
+/*
+ * Sem JavaScript: o menu em folha (Offcanvas) e o CTA do dock dependem do script.
+ * Esconde o dock e o botão de menu do cabeçalho; a navegação continua no rodapé.
+ * A programação mostra os três dias em sequência, sem a barra de abas (que dependem do script).
+ * Carregado só via <noscript> (a CSP bloqueia estilo inline).
+ */
+.dock,
+.site-header__menu {
+  display: none;
+}
+
+.schedule-card .schedule-tabs {
+  display: none;
+}
+
+.tab-content > .tab-pane {
+  display: block;
+  opacity: 1;
+}
+
+.tab-content > .tab-pane .schedule-day__title {
+  display: block;
+}

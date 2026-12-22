@@ -1,0 +1,211 @@
+{
+  "name": "Holy Place",
+  "legalName": "Missão Católica Holy Place",
+  "tagline": "Missão Católica de Batatais-SP",
+  "description": "Missão católica de Batatais-SP e evento anual de evangelização pela música e pela Palavra.",
+  "url": "https://holyplace.pending.invalid/",
+  "city": "Batatais",
+  "region": "SP",
+  "contact": {
+    "whatsapp": "https://wa.me/5516994388663",
+    "email": "mailto:holyplacebatatais@gmail.com",
+    "emailText": "holyplacebatatais@gmail.com"
+  },
+  "year": "2026",
+  "nav": [
+    {
+      "id": "home",
+      "label": "Evento",
+      "href": "./",
+      "group": "main"
+    },
+    {
+      "id": "about",
+      "label": "Quem somos",
+      "href": "about/",
+      "group": "main"
+    },
+    {
+      "id": "missions",
+      "label": "Missões",
+      "href": "missions/",
+      "group": "main"
+    },
+    {
+      "id": "gallery",
+      "label": "Galeria",
+      "href": "gallery/",
+      "group": "main"
+    },
+    {
+      "id": "support",
+      "label": "Apoie",
+      "href": "support/",
+      "group": "main"
+    }
+  ],
+  "social": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "tier": "primary",
+      "official": "yes",
+      "cta": "Seguir no Instagram",
+      "url": "https://www.instagram.com/holyplacebatatais",
+      "handle": "@holyplacebatatais",
+      "icon": "i-instagram",
+      "accessibleName": "Instagram do Holy Place"
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "tier": "primary",
+      "official": "yes",
+      "cta": "Seguir no TikTok",
+      "url": "https://www.tiktok.com/@holyplacebatatais",
+      "handle": "@holyplacebatatais",
+      "icon": "i-tiktok",
+      "accessibleName": "TikTok do Holy Place"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "tier": "primary",
+      "official": "yes",
+      "cta": "Inscrever-se no YouTube",
+      "url": "https://www.youtube.com/@MissaoHolyPlace",
+      "handle": "@MissaoHolyPlace",
+      "icon": "i-youtube",
+      "accessibleName": "Canal do Holy Place no YouTube"
+    },
+    {
+      "id": "spotify",
+      "label": "Spotify",
+      "tier": "secondary",
+      "official": "yes",
+      "cta": "Ouvir no Spotify",
+      "url": "https://open.spotify.com/artist/6eKScdM7He66XTL9hub9oT",
+      "handle": "Holy Place Batatais",
+      "icon": "i-spotify",
+      "accessibleName": "Holy Place no Spotify"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "tier": "secondary",
+      "official": "yes",
+      "cta": "Seguir no Facebook",
+      "url": "https://www.facebook.com/profile.php?id=100083137080781",
+      "handle": "Holy Place",
+      "icon": "i-facebook",
+      "accessibleName": "Holy Place no Facebook"
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "tier": "secondary",
+      "official": "yes",
+      "cta": "Seguir no Threads",
+      "url": "https://www.threads.com/@holyplacebatatais",
+      "handle": "@holyplacebatatais",
+      "icon": "i-threads",
+      "accessibleName": "Holy Place no Threads"
+    }
+  ],
+  "organization": {
+    "sameAs": [
+      "https://www.instagram.com/holyplacebatatais",
+      "https://www.tiktok.com/@holyplacebatatais",
+      "https://www.youtube.com/@MissaoHolyPlace",
+      "https://open.spotify.com/artist/6eKScdM7He66XTL9hub9oT",
+      "https://www.facebook.com/profile.php?id=100083137080781",
+      "https://www.threads.com/@holyplacebatatais"
+    ]
+  },
+  "pages": {
+    "index.html": {
+      "nav": "home",
+      "base": "",
+      "crumb": "Evento",
+      "path": "",
+      "title": "Holy Place | Missão Católica de Batatais-SP",
+      "description": "Holy Place, a missão católica de Batatais-SP: a 6ª edição do evento vem aí em 2027. Siga no Instagram para saber a data primeiro.",
+      "ogTitle": "Vem pro Holy Place | 6ª edição em breve",
+      "ogDescription": "Um lugar para se encontrar! Siga o Holy Place no Instagram e saiba primeiro a data da 6ª edição.",
+      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-event-soon-photo-v1.jpg",
+      "lastmod": "2026-12-22"
+    },
+    "about/index.html": {
+      "nav": "about",
+      "base": "../",
+      "crumb": "Quem somos",
+      "path": "about/",
+      "title": "Quem somos | Holy Place, Missão Católica Batatais-SP",
+      "description": "Conheça a história do Holy Place: uma missão católica de Batatais-SP que evangeliza pela Palavra e pela música desde 5 de março de 2022.",
+      "ogTitle": "Quem somos | Holy Place",
+      "ogDescription": "A história da missão católica de Batatais-SP que leva a Palavra e a música aos jovens.",
+      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "lastmod": "2026-12-22"
+    },
+    "missions/index.html": {
+      "nav": "missions",
+      "base": "../",
+      "crumb": "Missões",
+      "path": "missions/",
+      "title": "Missões | Leve o Holy Place à sua paróquia",
+      "description": "Veja como o Holy Place vai a paróquias e comunidades levando louvor, adoração e a Palavra. Conheça a agenda e peça uma missão na sua cidade.",
+      "ogTitle": "Missões | Holy Place",
+      "ogDescription": "Louvor, adoração e a Palavra na sua paróquia. Conheça as missões do Holy Place.",
+      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-missions-photo-v1.jpg",
+      "lastmod": "2026-12-22"
+    },
+    "gallery/index.html": {
+      "nav": "gallery",
+      "base": "../",
+      "crumb": "Galeria",
+      "path": "gallery/",
+      "title": "Galeria de fotos e vídeos | Holy Place Batatais-SP",
+      "description": "Reveja os melhores momentos do Holy Place: fotos das edições, do louvor, do Espaço Kids e vídeos do canal oficial no YouTube.",
+      "ogTitle": "Galeria | Holy Place",
+      "ogDescription": "Fotos e vídeos das edições do Holy Place em Batatais-SP.",
+      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "lastmod": "2026-12-22"
+    },
+    "support/index.html": {
+      "nav": "support",
+      "base": "../",
+      "crumb": "Apoie",
+      "path": "support/",
+      "title": "Apoie a missão | Holy Place Batatais-SP",
+      "description": "Ajude o Holy Place a continuar evangelizando: veja como apoiar a missão católica de Batatais-SP com uma oferta ou como voluntário.",
+      "ogTitle": "Apoie o Holy Place",
+      "ogDescription": "Sua oferta ajuda a missão a chegar a mais jovens. Saiba como apoiar o Holy Place.",
+      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-support-photo-v1.jpg",
+      "lastmod": "2026-12-22"
+    },
+    "privacy/index.html": {
+      "nav": "privacy",
+      "base": "../",
+      "crumb": "Privacidade",
+      "path": "privacy/",
+      "title": "Privacidade | Holy Place Batatais-SP",
+      "description": "O site do Holy Place não usa cookies, não coleta dados pessoais e não tem rastreadores. Entenda como cuidamos da sua privacidade e das imagens.",
+      "ogTitle": "Privacidade | Holy Place",
+      "ogDescription": "Sem cookies e sem rastreadores: veja como o Holy Place cuida da sua privacidade.",
+      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "lastmod": "2026-12-22"
+    },
+    "404.html": {
+      "nav": "none",
+      "base": "/",
+      "crumb": "Página não encontrada",
+      "path": "404.html",
+      "title": "Página não encontrada | Holy Place",
+      "description": "Não encontramos esta página do Holy Place. Volte para o início e veja o evento, a missão e as redes oficiais.",
+      "ogTitle": "Página não encontrada | Holy Place",
+      "ogDescription": "Não encontramos esta página. Volte para o início do site do Holy Place.",
+      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "noindex": true
+    }
+  }
+}
