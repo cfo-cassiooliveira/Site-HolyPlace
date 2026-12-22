@@ -221,27 +221,27 @@
 /* ---------- Movimento ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .lost__shepherd {
-    animation: lost-sway 6s ease-in-out infinite alternate;
+    animation: lost-sway 2.5s ease-in-out 2 alternate;
   }
 
   .lost__halo {
-    animation: lost-glow 3.4s ease-in-out infinite alternate;
+    animation: lost-glow 2.4s ease-in-out 2 alternate;
   }
 
   .lost__stars {
-    animation: lost-twinkle 4.5s ease-in-out infinite alternate;
+    animation: lost-twinkle 2.4s ease-in-out 2 alternate;
   }
 
   .lost__sheep {
-    animation: lost-wander 16s ease-in-out infinite;
+    animation: lost-wander 5s ease-in-out forwards;
   }
 
   .lost__sheep-hop {
-    animation: lost-hop 1.1s ease-in-out infinite;
+    animation: lost-hop 1.1s ease-in-out 4;
   }
 
   .lost__sheep-mark {
-    animation: lost-ask 2.2s ease-in-out infinite;
+    animation: lost-ask 2.2s ease-in-out 2;
   }
 }
 

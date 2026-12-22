@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { HIDDEN_ATTRIBUTE, STORAGE_KEY, hidePending, initPresentation, requestFromSearch } from '../../js/presentation.js';
+import '../../js/presentation.js';
 import { freshDom } from './helpers/dom.mjs';
 
 const PAGE = '<p data-pending="PC-02" class="pending-host">Data</p><img data-pending="PC-24" class="pending-quiet" alt=""><p>Texto final</p>';
+const { STORAGE_KEY, CLASS_NAME, requestFromSearch, init } = window.HolyPlacePresentation;
+const isShowing = () => document.documentElement.classList.contains(CLASS_NAME);
 
 function open(search) {
   window.history.pushState({}, '', `/about/${search}`);
@@ -10,7 +12,7 @@ function open(search) {
 
 beforeEach(() => {
   freshDom(PAGE);
-  document.documentElement.removeAttribute('data-presentation');
+  document.documentElement.classList.remove(CLASS_NAME);
   window.sessionStorage.clear();
   open('');
 });
@@ -30,50 +32,45 @@ describe('requestFromSearch', () => {
   });
 });
 
-describe('hidePending', () => {
-  it('moves every pending marker out of the way and counts them', () => {
-    expect(hidePending(document)).toBe(2);
-    expect(document.querySelectorAll('[data-pending]')).toHaveLength(0);
-    expect(document.querySelector(`[${HIDDEN_ATTRIBUTE}="PC-24"]`)).not.toBeNull();
-  });
-});
-
-describe('initPresentation', () => {
-  it('leaves the markers alone without the parameter', () => {
-    expect(initPresentation(document)).toBe(false);
+describe('init (default is the clean site)', () => {
+  it('keeps the page clean without the parameter, leaving the data-pending attributes for check:release', () => {
+    expect(init(document)).toBe(false);
+    expect(isShowing()).toBe(false);
     expect(document.querySelectorAll('[data-pending]')).toHaveLength(2);
-    expect(document.documentElement.hasAttribute('data-presentation')).toBe(false);
   });
 
-  it('turns on with ?apresentacao, hides every label and remembers it', () => {
+  it('shows the labels with ?apresentacao and remembers it in the tab', () => {
     open('?apresentacao');
-    expect(initPresentation(document)).toBe(true);
-    expect(document.querySelectorAll('[data-pending]')).toHaveLength(0);
-    expect(document.documentElement.hasAttribute('data-presentation')).toBe(true);
+    expect(init(document)).toBe(true);
+    expect(isShowing()).toBe(true);
     expect(window.sessionStorage.getItem(STORAGE_KEY)).toBe('1');
+    expect(document.querySelectorAll('[data-pending]')).toHaveLength(2);
   });
 
   it('stays on when navigating to another page of the same tab', () => {
     window.sessionStorage.setItem(STORAGE_KEY, '1');
     open('');
-    expect(initPresentation(document)).toBe(true);
-    expect(document.querySelectorAll('[data-pending]')).toHaveLength(0);
+    expect(init(document)).toBe(true);
+    expect(isShowing()).toBe(true);
   });
 
-  it('turns off with ?apresentacao=0 and forgets the choice', () => {
+  it('goes back to the clean site with ?apresentacao=0 and forgets the choice', () => {
     window.sessionStorage.setItem(STORAGE_KEY, '1');
+    document.documentElement.classList.add(CLASS_NAME);
     open('?apresentacao=0');
-    expect(initPresentation(document)).toBe(false);
-    expect(document.querySelectorAll('[data-pending]')).toHaveLength(2);
+    expect(init(document)).toBe(false);
+    expect(isShowing()).toBe(false);
     expect(window.sessionStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
-  it('still works when the storage is blocked', () => {
+  it('stays clean and does not throw when the storage is blocked', () => {
     const original = Object.getOwnPropertyDescriptor(window, 'sessionStorage');
     Object.defineProperty(window, 'sessionStorage', { configurable: true, get() { throw new Error('denied'); } });
-    open('?apresentacao');
     try {
-      expect(() => initPresentation(document)).not.toThrow();
+      expect(() => init(document)).not.toThrow();
+      expect(isShowing()).toBe(false);
+      open('?apresentacao');
+      expect(init(document)).toBe(true);
     } finally {
       Object.defineProperty(window, 'sessionStorage', original);
     }

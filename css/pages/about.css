@@ -27,7 +27,7 @@
   align-items: center;
 }
 
-.story__text.pending-host[data-pending] {
+.show-pending .story__text.pending-host[data-pending] {
   padding-block-start: 1.75rem;
 }
 
@@ -153,11 +153,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .flock__lost {
-    animation: flock-wander 7s ease-in-out infinite alternate;
+    animation: flock-wander 2.5s ease-in-out 2 alternate;
   }
 
   .flock__lost::after {
-    animation: flock-ring 2.4s ease-out infinite;
+    animation: flock-ring 2.4s ease-out 2;
   }
 }
 
@@ -551,7 +551,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .chronicle__pulse {
-    animation: pulse-dot 2.4s ease-out infinite;
+    animation: pulse-dot 2.4s ease-out 2;
   }
 }
 
@@ -579,11 +579,11 @@
 }
 
 /* Etiqueta provisória não pode cobrir o texto: sobe para fora do cartão. */
-.chronicle__card.pending-host[data-pending] {
+.show-pending .chronicle__card.pending-host[data-pending] {
   padding-block-start: 0;
 }
 
-.chronicle__card--soon.pending-host[data-pending] {
+.show-pending .chronicle__card--soon.pending-host[data-pending] {
   padding-block-start: calc(var(--space-5) + 1.5rem);
 }
 
@@ -648,11 +648,11 @@
   color: var(--color-white);
 }
 
-.founders__photo.pending-host[data-pending] {
+.show-pending .founders__photo.pending-host[data-pending] {
   padding-block-start: 0;
 }
 
-.founders__photo[data-pending]::after {
+.show-pending .founders__photo[data-pending]::after {
   inset-block-start: 22%;
   inset-inline-start: 50%;
   border-radius: var(--radius-sm);
@@ -819,7 +819,7 @@
     inset: 0;
     border: 2px solid var(--color-accent);
     border-radius: 50%;
-    animation: flock-ring 2.4s ease-out infinite;
+    animation: flock-ring 2.4s ease-out 2;
   }
 }
 
@@ -869,7 +869,7 @@
   text-align: center;
 }
 
-.slogan.pending-host[data-pending] {
+.show-pending .slogan.pending-host[data-pending] {
   padding-block-start: calc(var(--space-6) + 1.5rem);
 }
 

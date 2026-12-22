@@ -251,16 +251,16 @@ main[tabindex="-1"]:focus-visible {
 
 /* ---------- Conteúdo provisório ---------- */
 
-/* Reserva o espaço da etiqueta amarela (base.css) sem mexer no layout final: some com o atributo. */
-.pending-host[data-pending] {
+/* Reserva o espaço da etiqueta amarela (base.css) só com html.show-pending, para o padrão ficar idêntico ao site final. */
+.show-pending .pending-host[data-pending] {
   padding-block-start: 1.75rem;
 }
 
 /* Controles pequenos (ícone, botão flutuante): mantém o atributo para o check:release, sem etiqueta. */
-.pending-quiet[data-pending] {
+.show-pending .pending-quiet[data-pending] {
   outline: 0;
 }
 
-.pending-quiet[data-pending]::after {
+.show-pending .pending-quiet[data-pending]::after {
   content: none;
 }

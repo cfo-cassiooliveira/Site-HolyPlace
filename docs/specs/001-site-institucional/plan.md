@@ -151,7 +151,7 @@ id="edition-data">` (dados para o JS) + JSON-LD `Event` (só com datas). Datas I
   (`clip-path`/máscaras) e sobreposições, cards verticais 9:16 (story/reels, também para os vídeos do TikTok), seção de
   redes com estética de perfil (avatar, @, botão seguir), micro-interações (hover só em `@media (hover: hover)`,
   equivalente em `:active`/`:focus-visible`), animações de entrada por IntersectionObserver (`reveal.js`) que nunca escondem
-  o LCP e desligam com `prefers-reduced-motion`. Conteúdo visível sem JS.
+  o LCP e desligam com `prefers-reduced-motion`. Conteúdo visível sem JS. Decisão do usuário de 22/12/2026: sem botão de pausar animações; letreiro pausa por hover/foco/toque/Enter/Espaço e as demais animações têm no máximo 5 s (WCAG 2.2.2).
 - **Protótipo (T03)**: Home navegável com todas as seções e conteúdo provisório marcado, screenshots na matriz, propostas de
   posição do menu mobile (uma mão), CTA fixo no celular e comportamento do WhatsApp flutuante. **Portão G1**: aprovação
   (P3) antes do T11 em diante.

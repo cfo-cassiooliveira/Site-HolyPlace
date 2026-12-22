@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { computeOffset, initParallax } from '../../js/modules/parallax.js';
-import { copiesNeeded, initMarquee } from '../../js/modules/marquee.js';
+import { HINTS, copiesNeeded, initMarquee } from '../../js/modules/marquee.js';
 import { freshDom, installObserver, setReducedMotion } from './helpers/dom.mjs';
 
 let observers;
@@ -81,5 +81,55 @@ describe('initMarquee', () => {
     setReducedMotion(window, false);
     freshDom('<div data-marquee></div>');
     expect(initMarquee(document).started).toBe(0);
+  });
+
+  describe('pause without a visible button (WCAG 2.2.2)', () => {
+    const labelled = html.replace('data-marquee>', 'data-marquee data-marquee-label="Atrações">');
+    const start = () => {
+      freshDom(labelled);
+      initMarquee(document);
+      const marquee = document.querySelector('.marquee');
+      return { marquee, hint: document.getElementById(marquee.getAttribute('aria-describedby')) };
+    };
+
+    it('makes the container a focusable, labelled group with a hidden hint saying how to pause', () => {
+      const { marquee, hint } = start();
+      expect(marquee.getAttribute('role')).toBe('group');
+      expect(marquee.getAttribute('tabindex')).toBe('0');
+      expect(marquee.getAttribute('aria-label')).toBe('Atrações');
+      expect(hint.getAttribute('role')).toBe('status');
+      expect(hint.textContent).toBe(HINTS.running);
+    });
+
+    it('toggles pause on click and on Enter or Space, announcing the new state', () => {
+      const { marquee, hint } = start();
+      marquee.click();
+      expect(marquee.classList.contains('is-paused')).toBe(true);
+      expect(hint.textContent).toBe(HINTS.paused);
+      marquee.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      expect(marquee.classList.contains('is-paused')).toBe(false);
+      const space = new window.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+      marquee.dispatchEvent(space);
+      expect(space.defaultPrevented).toBe(true);
+      expect(marquee.classList.contains('is-paused')).toBe(true);
+      expect(hint.textContent).toBe(HINTS.paused);
+    });
+
+    it('ignores other keys and clicks on links inside the marquee', () => {
+      freshDom(labelled.replace('<li>a</li>', '<li><a href="#x">a</a></li>'));
+      initMarquee(document);
+      const marquee = document.querySelector('.marquee');
+      marquee.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'a', bubbles: true }));
+      document.querySelector('a').click();
+      expect(marquee.classList.contains('is-paused')).toBe(false);
+    });
+
+    it('does not make a still marquee (reduced motion) focusable', () => {
+      setReducedMotion(window, true);
+      freshDom(labelled);
+      initMarquee(document);
+      expect(document.querySelector('.marquee').hasAttribute('tabindex')).toBe(false);
+      setReducedMotion(window, false);
+    });
   });
 });

@@ -218,7 +218,7 @@ describe('base.css', () => {
   });
 
   it('styles data-pending with the pending-content label', () => {
-    expect(baseCss).toMatch(/\[data-pending\]/);
+    expect(baseCss).toMatch(/\.show-pending \[data-pending\]/);
     expect(baseCss).toContain('Conteúdo provisório');
   });
 

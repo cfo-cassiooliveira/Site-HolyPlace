@@ -242,14 +242,14 @@ video {
   }
 }
 
-/* ---------- Conteúdo provisório (PC-xx): visível só para a equipe, barrado no check:release ---------- */
-[data-pending] {
+/* ---------- Conteúdo provisório (PC-xx): o padrão é o site limpo; as etiquetas só aparecem com html.show-pending (modo ?apresentacao, revisão das pendências) e o check:release as barra ---------- */
+.show-pending [data-pending] {
   position: relative;
   outline: 2px dashed var(--color-orange-700);
   outline-offset: 2px;
 }
 
-[data-pending]::after {
+.show-pending [data-pending]::after {
   content: "Conteúdo provisório (" attr(data-pending) ")";
   position: absolute;
   z-index: var(--z-raised);

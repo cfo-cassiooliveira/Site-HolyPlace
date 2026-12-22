@@ -312,7 +312,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .action__waves {
-    animation: action-waves 7s ease-in-out infinite alternate;
+    animation: action-waves 2.5s ease-in-out 2 alternate;
   }
 }
 

@@ -12,7 +12,6 @@ export const REGISTRY = Object.freeze({
   reveal: { file: 'reveal', init: (mod, el) => mod.initReveal(el) },
   count: { file: 'reveal', init: (mod, el) => mod.initCounters(el) },
   parallax: { file: 'parallax', init: (mod, el) => mod.initParallax(el) },
-  'motion-toggle': { file: 'motion-toggle', init: (mod, el) => mod.initMotionToggle(el) },
   marquee: { file: 'marquee', init: (mod, el) => mod.initMarquee(el) },
   whatsapp: { file: 'whatsapp-float', init: (mod, el) => mod.initWhatsappFloat(el) },
   lightbox: { file: 'lightbox', init: (mod, el) => mod.initLightbox(el) },

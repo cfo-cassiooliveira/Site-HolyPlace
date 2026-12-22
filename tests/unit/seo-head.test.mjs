@@ -35,6 +35,10 @@ describe.each(pages)('head and structure of %s', (path, doc) => {
   it('ships the CSP meta, the motion boot script and the module loader', () => {
     expect(meta(doc, 'meta[http-equiv="Content-Security-Policy"]')).toContain("default-src 'self'");
     expect(doc.querySelector('script[src$="js/motion-boot.js"]')).not.toBeNull();
+    // O modo apresentação é script clássico no head: marca o html antes da pintura, sem flash.
+    const presentation = doc.querySelector('head script[src$="js/presentation.js"]');
+    expect(presentation).not.toBeNull();
+    expect(presentation.hasAttribute('type')).toBe(false);
     expect(doc.querySelector('script[type="module"][src$="js/main.js"]')).not.toBeNull();
     expect(doc.querySelectorAll('[style]')).toHaveLength(0);
   });

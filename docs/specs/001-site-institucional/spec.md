@@ -496,6 +496,8 @@ decorativa; vídeos com legenda (as do YouTube revisadas ou fornecidas pela miss
 a cada segundo; `prefers-reduced-motion` respeitado. **Checagem manual** com NVDA (desktop), VoiceOver (iPhone) e TalkBack
 (Android) no checklist de entrega.
 
+> **Decisão do usuário (22/12/2026)**: o botão "Pausar animações" do rodapé foi removido e as animações ficam sempre ligadas, dentro da WCAG 2.2.2 sem botão: o letreiro pausa com mouse, foco, toque/clique e Enter/Espaço; o zoom das fotos é um movimento único de 5 s; demais animações decorativas terminam em até 5 s; `prefers-reduced-motion` continua desligando o movimento.
+
 **RNF-04 SEO clássico** — conteúdo essencial no HTML estático (nada essencial gerado por JS); URLs limpas com barra final
 coerente com o canonical (sem cadeia de redirects); `<title>` e description únicos; canonical absoluto; `sitemap.xml` com
 `lastmod`; `robots.txt`; 404 útil com status 404; breadcrumbs visíveis + `BreadcrumbList`; links internos descritivos;

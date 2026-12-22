@@ -130,10 +130,10 @@
   }
 }
 
-/* ---------- Ken Burns (foto do hero) ---------- */
+/* ---------- Ken Burns (foto do hero): um movimento único de 5 s, sem laço (WCAG 2.2.2 dispensa pausa até 5 s) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .kenburns {
-    animation: kenburns 26s ease-in-out infinite alternate;
+    animation: kenburns 5s ease-out 1 forwards;
     transform-origin: 60% 40%;
     will-change: transform;
   }
@@ -215,9 +215,13 @@
   }
 }
 
+/*
+ * Pausa do letreiro sem botão visível (WCAG 2.2.2): enquanto o mouse está em cima (só com ponteiro real), enquanto há foco
+ * dentro dele e quando a pessoa toca/clica ou aperta Enter/Espaço (classe .is-paused, ver js/modules/marquee.js).
+ */
 @media (prefers-reduced-motion: no-preference) {
-  /* Teclado: quem navega pelos itens do letreiro não pode vê-los fugir (WCAG 2.2.2). */
-  .marquee.is-running:focus-within .marquee__track {
+  .marquee.is-running:focus-within .marquee__track,
+  .marquee.is-running.is-paused .marquee__track {
     animation-play-state: paused;
   }
 }
@@ -226,6 +230,10 @@
   .marquee.is-running:hover .marquee__track {
     animation-play-state: paused;
   }
+}
+
+.marquee[tabindex]:focus-visible {
+  outline-offset: calc(var(--focus-ring-width) * -1);
 }
 
 /* ---------- Hover e toque ricos (só com ponteiro de verdade) ---------- */
@@ -373,7 +381,7 @@
 /* ---------- Anéis pulsando (selo "em breve") e brilho lento nos números ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .pulse-dot {
-    animation: pulse-dot 2.4s ease-out infinite;
+    animation: pulse-dot 2.4s ease-out 2;
   }
 }
 

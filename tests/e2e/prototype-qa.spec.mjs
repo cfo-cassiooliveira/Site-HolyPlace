@@ -115,7 +115,7 @@ test.describe('third-party facades', () => {
 test.describe('forbidden content', () => {
   for (const path of PAGES) {
     test(`${path} shows no technical leak, Yamaha or invented date for the 6th edition`, async ({ page }) => {
-      await page.goto(`${path}?apresentacao`);
+      await page.goto(path);
       const text = await page.locator('body').innerText();
       expect(text).not.toMatch(/\bundefined\b|\bnull\b|\bNaN\b|\[object|lorem ipsum|\{\{|\}\}/i);
       // TODO/FIXME em caixa alta: "todo" minúsculo é português.
