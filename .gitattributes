@@ -1,0 +1,7 @@
+# Scripts de shell precisam de LF mesmo com core.autocrlf=true no Windows.
+*.sh text eol=lf
+# Binários: converter quebras de linha corromperia o arquivo.
+*.pdf binary
+*.woff2 binary
+# vCard: o padrão exige CRLF; o GitHub Pages publica os bytes exatamente como estão no repositório.
+*.vcf -text

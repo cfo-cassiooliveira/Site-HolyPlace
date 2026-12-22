@@ -1,0 +1,18 @@
+# Dependências e saída dos testes
+node_modules/
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+
+# Originais das imagens: só as variantes otimizadas em images/ são versionadas
+assets-src/
+
+# Segredos locais (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Fotos do Drive da missão usadas só no protótipo local: não vão ao repositório público
+# antes da autorização de uso de imagem (LGPD; spec PC-24). Liberar foto por foto depois.
+images/photos/
