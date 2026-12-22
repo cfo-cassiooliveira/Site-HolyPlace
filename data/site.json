@@ -3,7 +3,7 @@
   "legalName": "Missão Católica Holy Place",
   "tagline": "Missão Católica de Batatais-SP",
   "description": "Missão católica de Batatais-SP e evento anual de evangelização pela música e pela Palavra.",
-  "url": "https://holyplace.pending.invalid/",
+  "url": "https://holyplace.com.br/",
   "city": "Batatais",
   "region": "SP",
   "contact": {
@@ -132,7 +132,7 @@
       "description": "Holy Place, a missão católica de Batatais-SP: a 6ª edição do evento vem aí em 2027. Siga no Instagram para saber a data primeiro.",
       "ogTitle": "Vem pro Holy Place | 6ª edição em breve",
       "ogDescription": "Um lugar para se encontrar! Siga o Holy Place no Instagram e saiba primeiro a data da 6ª edição.",
-      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-event-soon-photo-v1.jpg",
+      "ogImage": "https://holyplace.com.br/images/photos/og/og-event-soon-photo-v1.jpg",
       "lastmod": "2026-12-22"
     },
     "about/index.html": {
@@ -144,7 +144,7 @@
       "description": "Conheça a história do Holy Place: uma missão católica de Batatais-SP que evangeliza pela Palavra e pela música desde 5 de março de 2022.",
       "ogTitle": "Quem somos | Holy Place",
       "ogDescription": "A história da missão católica de Batatais-SP que leva a Palavra e a música aos jovens.",
-      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "ogImage": "https://holyplace.com.br/images/photos/og/og-default-photo-v1.jpg",
       "lastmod": "2026-12-22"
     },
     "missions/index.html": {
@@ -156,7 +156,7 @@
       "description": "Veja como o Holy Place vai a paróquias e comunidades levando louvor, adoração e a Palavra. Conheça a agenda e peça uma missão na sua cidade.",
       "ogTitle": "Missões | Holy Place",
       "ogDescription": "Louvor, adoração e a Palavra na sua paróquia. Conheça as missões do Holy Place.",
-      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-missions-photo-v1.jpg",
+      "ogImage": "https://holyplace.com.br/images/photos/og/og-missions-photo-v1.jpg",
       "lastmod": "2026-12-22"
     },
     "gallery/index.html": {
@@ -168,7 +168,7 @@
       "description": "Reveja os melhores momentos do Holy Place: fotos das edições, do louvor, do Espaço Kids e vídeos do canal oficial no YouTube.",
       "ogTitle": "Galeria | Holy Place",
       "ogDescription": "Fotos e vídeos das edições do Holy Place em Batatais-SP.",
-      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "ogImage": "https://holyplace.com.br/images/photos/og/og-default-photo-v1.jpg",
       "lastmod": "2026-12-22"
     },
     "support/index.html": {
@@ -180,7 +180,7 @@
       "description": "Ajude o Holy Place a continuar evangelizando: veja como apoiar a missão católica de Batatais-SP com uma oferta ou como voluntário.",
       "ogTitle": "Apoie o Holy Place",
       "ogDescription": "Sua oferta ajuda a missão a chegar a mais jovens. Saiba como apoiar o Holy Place.",
-      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-support-photo-v1.jpg",
+      "ogImage": "https://holyplace.com.br/images/photos/og/og-support-photo-v1.jpg",
       "lastmod": "2026-12-22"
     },
     "privacy/index.html": {
@@ -192,7 +192,7 @@
       "description": "O site do Holy Place não usa cookies, não coleta dados pessoais e não tem rastreadores. Entenda como cuidamos da sua privacidade e das imagens.",
       "ogTitle": "Privacidade | Holy Place",
       "ogDescription": "Sem cookies e sem rastreadores: veja como o Holy Place cuida da sua privacidade.",
-      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "ogImage": "https://holyplace.com.br/images/photos/og/og-default-photo-v1.jpg",
       "lastmod": "2026-12-22"
     },
     "404.html": {
@@ -204,7 +204,7 @@
       "description": "Não encontramos esta página do Holy Place. Volte para o início e veja o evento, a missão e as redes oficiais.",
       "ogTitle": "Página não encontrada | Holy Place",
       "ogDescription": "Não encontramos esta página. Volte para o início do site do Holy Place.",
-      "ogImage": "https://holyplace.pending.invalid/images/photos/og/og-default-photo-v1.jpg",
+      "ogImage": "https://holyplace.com.br/images/photos/og/og-default-photo-v1.jpg",
       "noindex": true
     }
   }

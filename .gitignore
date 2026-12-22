@@ -13,6 +13,5 @@ assets-src/
 .env.*
 !.env.example
 
-# Fotos do Drive da missão usadas só no protótipo local: não vão ao repositório público
-# antes da autorização de uso de imagem (LGPD; spec PC-24). Liberar foto por foto depois.
-images/photos/
+# Saída do build do Pages (scripts/build-site.mjs)
+_site/

@@ -21,7 +21,7 @@ import { applyPictures, readManifest } from './picture.mjs';
 const SKIPPED_DIRS = new Set([
   'node_modules', '.git', 'partials', 'data', 'tests', 'docs', 'coverage',
   'og-templates', 'assets-src', 'images', 'fonts', 'css', 'js', 'scripts', '.github',
-  'test-results', 'playwright-report', '.lighthouseci',
+  'test-results', 'playwright-report', '.lighthouseci', '_site',
 ]);
 const REGION_PATTERN = /<!-- shared:([a-z0-9-]+) -->([\s\S]*?)<!-- \/shared:\1 -->/g;
 const OPEN_PATTERN = /<!-- shared:([a-z0-9-]+) -->/g;

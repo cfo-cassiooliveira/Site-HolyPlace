@@ -1,0 +1,471 @@
+{
+  "version": 1,
+  "category": "event-2026",
+  "images": [
+    {
+      "slug": "event-2026-002",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-010",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-011",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-013",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-016",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-017",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        },
+        {
+          "width": 1440,
+          "height": 2160
+        },
+        {
+          "width": 1920,
+          "height": 2880
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-023",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-024",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-033",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-039",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-040",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-041",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        },
+        {
+          "width": 1440,
+          "height": 2160
+        },
+        {
+          "width": 1920,
+          "height": 2880
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-043",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        },
+        {
+          "width": 1440,
+          "height": 2160
+        },
+        {
+          "width": 1920,
+          "height": 2880
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-044",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        },
+        {
+          "width": 1440,
+          "height": 2160
+        },
+        {
+          "width": 1920,
+          "height": 2880
+        }
+      ]
+    },
+    {
+      "slug": "event-2026-046",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    }
+  ]
+}

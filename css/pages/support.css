@@ -450,12 +450,21 @@
 .pix-card__key {
   margin: 0;
   color: var(--color-navy-900);
-  font-size: var(--text-xl);
+
+  /* O CNPJ não pode quebrar no hífen; em telas estreitas a fonte encolhe para caber em uma linha. */
+  font-size: min(var(--text-xl), 5.6vw);
   font-weight: var(--font-weight-black);
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-snug);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   user-select: all;
+}
+
+.pix-card__payee {
+  margin: var(--space-2) 0 0;
+  color: var(--color-navy-700);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
 }
 
 /* Picote do "ingresso": separa a chave da ação. */

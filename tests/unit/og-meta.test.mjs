@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { listIndexablePages, localImagePath, OG_IMAGE_MAX_BYTES, validatePreview } from '../../scripts/og-meta.mjs';
+import { listPreviewPages, localImagePath, OG_IMAGE_MAX_BYTES, validatePreview } from '../../scripts/og-meta.mjs';
 
 const BASE = 'https://exemplo.invalid';
 
@@ -73,13 +73,13 @@ describe('validatePreview', () => {
   });
 });
 
-describe('localImagePath e listIndexablePages', () => {
+describe('localImagePath e listPreviewPages', () => {
   it('resolve dentro da raiz e bloqueia fuga', () => {
     expect(localImagePath(`${BASE}/images/og/a.jpg`, root)).toBe(join(root, 'images', 'og', 'a.jpg'));
     expect(localImagePath(`${BASE}/..%2F..%2Fx.jpg`, root)).toBeNull();
   });
 
-  it('lista index.html da raiz e das pastas, sem noindex nem node_modules', async () => {
-    expect((await listIndexablePages(root)).sort()).toEqual(['about/index.html', 'index.html']);
+  it('lista index.html da raiz e das pastas, mesmo com noindex, sem node_modules', async () => {
+    expect((await listPreviewPages(root)).sort()).toEqual(['about/index.html', 'index.html', 'noindex/index.html']);
   });
 });

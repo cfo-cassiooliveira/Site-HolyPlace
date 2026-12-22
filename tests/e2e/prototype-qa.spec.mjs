@@ -217,9 +217,9 @@ test.describe('PIX copy', () => {
     const button = page.locator('[data-pix-copy]');
     await button.scrollIntoViewIfNeeded();
     await expect(button).toBeVisible();
-    const key = (await page.locator('[data-pix-key]').innerText()).trim();
+    await expect(page.locator('[data-pix-key]')).toHaveText('50.853.557/0001-43');
     await button.click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(key);
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('50853557000143');
     await expect(page.locator('[data-pix-status]')).toContainText('copiada');
     await expect(page.locator('.pix-card')).toHaveAttribute('data-state', 'idle', { timeout: 6000 });
   });

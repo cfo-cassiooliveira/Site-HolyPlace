@@ -2,10 +2,10 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { listIndexablePages, validatePreview } from '../../scripts/og-meta.mjs';
+import { listPreviewPages, validatePreview } from '../../scripts/og-meta.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
-const pages = await listIndexablePages(ROOT);
+const pages = await listPreviewPages(ROOT);
 const pageHtml = new Map(await Promise.all(pages.map(async (rel) => [rel, await readFile(join(ROOT, rel), 'utf8')])));
 
 // Enquanto nenhuma página declarar og:image (shell do T12 ainda não aplicado), o teste fica pulado;

@@ -4,7 +4,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default defineConfig([
-  { ignores: ['node_modules/', 'coverage/', 'playwright-report/', 'test-results/', '.lighthouseci/'] },
+  { ignores: ['node_modules/', 'coverage/', 'playwright-report/', 'test-results/', '.lighthouseci/', '_site/'] },
   { files: ['**/*.{js,mjs,cjs}'], plugins: { js }, extends: ['js/recommended'] },
   // Módulos do site: ES modules no navegador.
   { files: ['js/main.js', 'js/presentation.js', 'js/modules/**/*.js'], languageOptions: { sourceType: 'module', globals: globals.browser } },

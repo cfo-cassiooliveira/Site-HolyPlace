@@ -45,7 +45,7 @@ npx playwright install chromium webkit                # navegadores do E2E (uma 
 
 - **Matriz de dispositivos (RNF-02)** e varredura 320 a 3840 sem scroll horizontal; ver `playwright.config.mjs`.
 - **Conteúdo provisório**: o que não foi confirmado leva `data-pending="PC-xx"`; URLs absolutas usam o host
-  `holyplace.pending.invalid` até o domínio existir. O release só sai com `check:release` limpo.
+  `holyplace.pending.invalid` enquanto o domínio não existia; o domínio `holyplace.com.br` já está em uso (22/12/2026). O release só sai com `check:release` limpo.
 - **Fonte única**: `data/*.json` + `partials/*.html` aplicados por `scripts/sync-shared.mjs`. Mudar partial compartilhado
   reescreve todas as páginas: só T12/T27 mexem neles; tarefas de página criam os próprios partials.
 - **Arquivos de configuração** (`package.json`, lockfile, `playwright.config.mjs`, `vitest.config.mjs`) mudam só por

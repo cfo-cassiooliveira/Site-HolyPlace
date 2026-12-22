@@ -114,7 +114,7 @@ em 22/12/2026, `npm audit` = 0): Vitest e `@vitest/coverage-v8` 5.1.2, jsdom 31.
 - **Edição de conteúdo**: o mantenedor edita `data/*.json` ou o HTML da página por PR, roda `npm run sync` e o CI valida.
   Agenda e próxima edição mudam poucas vezes por ano; sem CMS (YAGNI, P5).
 - **Conteúdo provisório**: elemento com `data-pending="PC-xx"` ganha contorno tracejado e etiqueta "Conteúdo provisório
-  (PC-xx)". URLs absolutas usam o host `holyplace.pending.invalid` até o domínio existir (PC-05). `npm run check:release`
+  (PC-xx)". URLs absolutas usam o host `holyplace.pending.invalid` enquanto o domínio não existia; o domínio `holyplace.com.br` já está em uso (22/12/2026) (PC-05). `npm run check:release`
   (job do CI que só bloqueia PR para a `master`) falha se restar qualquer marcador.
 
 ## 4. Próxima edição: modelo de estado (RN-01, RN-02)

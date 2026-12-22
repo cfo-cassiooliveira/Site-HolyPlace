@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "category": "hero",
+  "images": [
+    {
+      "slug": "hero-007",
+      "profile": "fullbleed",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        },
+        {
+          "width": 1440,
+          "height": 2160
+        },
+        {
+          "width": 1920,
+          "height": 2880
+        }
+      ]
+    },
+    {
+      "slug": "hero-009",
+      "profile": "fullbleed",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        },
+        {
+          "width": 2560,
+          "height": 1707
+        }
+      ]
+    },
+    {
+      "slug": "hero-034",
+      "profile": "fullbleed",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        },
+        {
+          "width": 2560,
+          "height": 1707
+        }
+      ]
+    },
+    {
+      "slug": "hero-045",
+      "profile": "fullbleed",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        },
+        {
+          "width": 1440,
+          "height": 2160
+        },
+        {
+          "width": 1920,
+          "height": 2880
+        },
+        {
+          "width": 2560,
+          "height": 3840
+        }
+      ]
+    },
+    {
+      "slug": "hero-203",
+      "profile": "fullbleed",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "hero-208",
+      "profile": "fullbleed",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    }
+  ]
+}

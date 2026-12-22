@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('page /support/', () => {
-  test('shows the pending PIX key as selectable text and the store as unavailable', async ({ page }) => {
+  test('shows the official PIX key as selectable text and the store as unavailable', async ({ page }) => {
     await page.goto('/support/');
     await expect(page.getByRole('heading', { level: 1, name: 'Apoie a missão' })).toBeVisible();
-    await expect(page.locator('[data-pix-key]')).toHaveText('chave-pix-a-confirmar');
+    await expect(page.locator('[data-pix-key]')).toHaveText('50.853.557/0001-43');
     await expect(page.getByRole('button', { name: 'Loja em breve' })).toBeDisabled();
     await expect(page.locator('.pix-card').getByRole('link', { name: /Falar no WhatsApp/ })).toHaveAttribute('href', /wa\.me/);
   });
@@ -42,7 +42,7 @@ test.describe('page /support/', () => {
     await page.goto('/support/');
     await page.getByRole('button', { name: 'Copiar chave PIX' }).click();
     await expect(page.locator('.pix-card')).toHaveAttribute('data-state', 'manual');
-    await expect(page.locator('.pix-card .copy-fallback')).toHaveValue('chave-pix-a-confirmar');
+    await expect(page.locator('.pix-card .copy-fallback')).toHaveValue('50853557000143');
   });
 
   test('keeps the copy button reachable by keyboard', async ({ page, javaScriptEnabled }) => {

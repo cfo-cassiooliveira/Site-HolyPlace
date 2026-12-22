@@ -45,6 +45,16 @@ describe('checkRelease', () => {
     ]);
   });
 
+  it.each(['<meta name="robots" content="noindex, nofollow">', '<meta content="noindex" name="robots">'])('blocks the noindex meta %s', (tag) => {
+    write('index.html', `<head>${tag}</head>`);
+    expect(checkRelease(root)).toEqual(['index.html: noindex (prototype preview not indexable)']);
+  });
+
+  it('does not flag other meta tags', () => {
+    write('index.html', '<meta name="description" content="sem noindex aqui"><meta name="robots" content="index, follow">');
+    expect(checkRelease(root)).toEqual([]);
+  });
+
   it.each(['TODO ajustar', 'FIXME', 'Lorem ipsum dolor'])('blocks the draft marker "%s"', (text) => {
     write('index.html', `<p>${text}</p>`);
     expect(checkRelease(root)).toEqual(['index.html: draft marker (TODO, FIXME, lorem ipsum)']);

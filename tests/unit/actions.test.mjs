@@ -60,12 +60,12 @@ describe('initShare', () => {
   });
 
   it('copies the link and says so when sharing is unavailable', async () => {
-    freshDom('<div><button id="b" data-share-url="https://holyplace.pending.invalid/" data-share-status="s">Compartilhar</button></div><p id="s"></p>');
+    freshDom('<div><button id="b" data-share-url="https://holyplace.com.br/" data-share-status="s">Compartilhar</button></div><p id="s"></p>');
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText }, configurable: true });
     initShare(document.getElementById('b'));
     document.getElementById('b').click();
     await vi.waitFor(() => expect(document.getElementById('s').textContent).toMatch(/copiado/i));
-    expect(writeText).toHaveBeenCalledWith('https://holyplace.pending.invalid/');
+    expect(writeText).toHaveBeenCalledWith('https://holyplace.com.br/');
   });
 });

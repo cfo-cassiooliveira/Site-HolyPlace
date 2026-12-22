@@ -648,7 +648,7 @@ trocar fotos de edições):
 | PC-01 | Logo vetorial (SVG), versões com e sem "5 anos", cores exatas da marca |
 | PC-02 | Data, local, programação e atrações da 6ª edição; se continua gratuita; regras do camping |
 | PC-03 | Link oficial de inscrição/camping |
-| PC-04 | Chave PIX oficial, link da loja, forma de voluntariado |
+| PC-04 | ~~Chave PIX oficial~~ **resolvido em 22/12/2026**: CNPJ 50.853.557/0001-43, favorecido HOLY PLACE (Sicoob); pendentes: link da loja, forma de voluntariado |
 | PC-05 | Domínio e conta de hospedagem |
 | PC-06 | Textos oficiais aprovados (missões, "Primeira vez?", FAQ), gírias permitidas/proibidas. **História/"Sobre" recebida em 22/12/2026** (seção acima), faltando só PC-19 |
 | PC-07 | Datas/locais das edições 2ª a 4ª e números de impacto confirmados |

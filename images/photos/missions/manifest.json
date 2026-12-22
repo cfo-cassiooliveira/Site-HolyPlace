@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "category": "missions",
+  "images": [
+    {
+      "slug": "missions-129",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "missions-137",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "missions-140",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "missions-144",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "missions-147",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "missions-161",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        },
+        {
+          "width": 1080,
+          "height": 718
+        },
+        {
+          "width": 1440,
+          "height": 957
+        }
+      ]
+    },
+    {
+      "slug": "missions-166",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        },
+        {
+          "width": 1080,
+          "height": 718
+        },
+        {
+          "width": 1440,
+          "height": 957
+        }
+      ]
+    },
+    {
+      "slug": "missions-177",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 270
+        },
+        {
+          "width": 768,
+          "height": 432
+        },
+        {
+          "width": 1080,
+          "height": 608
+        },
+        {
+          "width": 1440,
+          "height": 810
+        },
+        {
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "missions-183",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 853
+        },
+        {
+          "width": 768,
+          "height": 1365
+        },
+        {
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "width": 1440,
+          "height": 2560
+        },
+        {
+          "width": 1920,
+          "height": 3413
+        }
+      ]
+    },
+    {
+      "slug": "missions-185",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 853
+        },
+        {
+          "width": 768,
+          "height": 1365
+        },
+        {
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "width": 1440,
+          "height": 2560
+        },
+        {
+          "width": 1920,
+          "height": 3413
+        }
+      ]
+    },
+    {
+      "slug": "missions-189",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "missions-194",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "missions-221",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "missions-225",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "missions-229",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "missions-237",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 725
+        }
+      ]
+    },
+    {
+      "slug": "missions-249",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 725
+        }
+      ]
+    }
+  ]
+}

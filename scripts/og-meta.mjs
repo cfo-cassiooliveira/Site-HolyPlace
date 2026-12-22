@@ -1,5 +1,5 @@
 // Valida as metas de prévia de compartilhamento (Open Graph / Twitter) de uma página e a imagem referenciada.
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { access, readdir, readFile, stat } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 import { JSDOM } from 'jsdom';
 import sharp from 'sharp';
@@ -66,19 +66,18 @@ export async function validatePreview(html, { root }) {
   return problems;
 }
 
-/** Páginas indexáveis do site: `index.html` da raiz e `<pasta>/index.html`; as com `noindex` ficam de fora. */
-export async function listIndexablePages(root) {
+/** Páginas com prévia de compartilhamento: `index.html` da raiz e `<pasta>/index.html`. O noindex da prévia do protótipo não as exclui: robôs de link precisam delas. */
+export async function listPreviewPages(root) {
   const entries = await readdir(root, { withFileTypes: true });
-  const candidates = ['index.html', ...entries.filter((e) => e.isDirectory() && !['node_modules', 'coverage', 'test-results'].includes(e.name)).map((e) => `${e.name}/index.html`)];
+  const candidates = ['index.html', ...entries.filter((e) => e.isDirectory() && !['node_modules', 'coverage', 'test-results', '_site'].includes(e.name)).map((e) => `${e.name}/index.html`)];
   const pages = [];
   for (const rel of candidates) {
-    let html;
     try {
-      html = await readFile(join(root, rel), 'utf8');
+      await access(join(root, rel));
     } catch {
       continue;
     }
-    if (!/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) pages.push(rel);
+    pages.push(rel);
   }
   return pages;
 }

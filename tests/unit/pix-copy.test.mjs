@@ -41,6 +41,17 @@ describe('initPixCopy', () => {
     expect(root.dataset.state).toBe('idle');
   });
 
+  it('copies data-pix-value instead of the displayed text when present', async () => {
+    const writeText = vi.fn().mockResolvedValue();
+    setClipboard(writeText);
+    root.querySelector('[data-pix-key]').dataset.pixValue = '50853557000143';
+    root.querySelector('[data-pix-key]').textContent = '50.853.557/0001-43';
+    initPixCopy(root);
+    root.querySelector('[data-pix-copy]').click();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(writeText).toHaveBeenCalledWith('50853557000143');
+  });
+
   it('does nothing without the key or the button', () => {
     freshDom('<div data-module="pix"><p data-pix-key>x</p></div>');
     expect(initPixCopy(document.querySelector('[data-module="pix"]'))).toBeNull();

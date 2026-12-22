@@ -25,4 +25,4 @@ User-agent: Google-Extended
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://holyplace.pending.invalid/sitemap.xml
+Sitemap: https://holyplace.com.br/sitemap.xml

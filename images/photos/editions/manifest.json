@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "category": "editions",
+  "images": [
+    {
+      "slug": "editions-057",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "editions-058",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "editions-059",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "editions-075",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        },
+        {
+          "width": 1080,
+          "height": 718
+        },
+        {
+          "width": 1440,
+          "height": 957
+        },
+        {
+          "width": 1920,
+          "height": 1277
+        }
+      ]
+    },
+    {
+      "slug": "editions-084",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "editions-085",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 320
+        },
+        {
+          "width": 768,
+          "height": 512
+        },
+        {
+          "width": 1080,
+          "height": 720
+        },
+        {
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "width": 1920,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "editions-100",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "editions-101",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 725
+        }
+      ]
+    },
+    {
+      "slug": "editions-104",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 725
+        }
+      ]
+    },
+    {
+      "slug": "editions-108",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "editions-110",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "editions-113",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "editions-114",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    },
+    {
+      "slug": "editions-116",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "editions-117",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 318
+        },
+        {
+          "width": 768,
+          "height": 508
+        }
+      ]
+    },
+    {
+      "slug": "editions-209",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    }
+  ]
+}

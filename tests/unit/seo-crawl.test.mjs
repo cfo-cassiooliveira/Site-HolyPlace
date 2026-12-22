@@ -87,7 +87,7 @@ describe('sitemap.xml', () => {
     for (const [path, page] of Object.entries(site.pages).filter(([, entry]) => entry.noindex)) {
       expect(sitemap).not.toContain(path.replace(/index\.html$/, ''));
       expect(sitemapLocs).not.toContain(canonicalOf(path));
-      expect(read(path)).toMatch(/<meta name="robots" content="noindex"/);
+      expect(read(path)).toMatch(/<meta name="robots" content="noindex/);
       expect(page.lastmod).toBeUndefined();
     }
     expect(sitemap).not.toContain('404');

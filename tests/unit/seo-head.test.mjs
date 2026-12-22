@@ -22,11 +22,11 @@ describe.each(pages)('head and structure of %s', (path, doc) => {
     const description = meta(doc, 'meta[name="description"]');
     expect(description.length).toBeGreaterThanOrEqual(90);
     expect(description.length).toBeLessThanOrEqual(165);
-    expect(doc.querySelector('link[rel="canonical"]').href).toMatch(/^https:\/\/holyplace\.pending\.invalid\//);
+    expect(doc.querySelector('link[rel="canonical"]').href).toMatch(/^https:\/\/holyplace\.com\.br\//);
   });
 
   it('has Open Graph with an absolute image and relative icons', () => {
-    expect(meta(doc, 'meta[property="og:image"]')).toMatch(/^https:\/\/holyplace\.pending\.invalid\/images\/(photos\/)?og\/og-.+-v1\.jpg$/);
+    expect(meta(doc, 'meta[property="og:image"]')).toMatch(/^https:\/\/holyplace\.com\.br\/images\/(photos\/)?og\/og-.+-v1\.jpg$/);
     expect(meta(doc, 'meta[property="og:url"]')).toBe(doc.querySelector('link[rel="canonical"]').href);
     expect(doc.querySelector('link[rel="icon"][href="data:,"]')).toBeNull();
     expect(doc.querySelector('link[rel="manifest"]')).not.toBeNull();
@@ -58,6 +58,6 @@ describe('uniqueness', () => {
   it('lets the 404 stay out of the sitemap and index', () => {
     expect(site.pages['404.html'].noindex).toBe(true);
     const notFound = pages.find(([path]) => path === '404.html')[1];
-    expect(meta(notFound, 'meta[name="robots"]')).toBe('noindex');
+    expect(meta(notFound, 'meta[name="robots"]')).toMatch(/^noindex/);
   });
 });

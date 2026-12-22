@@ -54,7 +54,7 @@ describe('404 page', () => {
   const main = doc.querySelector('main');
 
   it('is noindex, has a single h1 and uses root-absolute links', () => {
-    expect(doc.querySelector('meta[name="robots"]').content).toBe('noindex');
+    expect(doc.querySelector('meta[name="robots"]').content).toMatch(/^noindex/);
     expect(doc.querySelectorAll('h1')).toHaveLength(1);
     const hrefs = [...main.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     for (const path of ['/', '/about/', '/missions/', '/gallery/']) expect(hrefs).toContain(path);

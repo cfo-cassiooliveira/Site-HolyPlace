@@ -2,7 +2,7 @@
 //
 // Contrato de marcação (o CSS está em css/pages/support.css):
 //   <div data-module="pix" data-state="idle">
-//     <p data-pix-key>…chave…</p>                  texto selecionável; é o que vai para a área de transferência
+//     <p data-pix-key>…chave…</p>                  texto selecionável; data-pix-value (se houver) é o que vai para a área de transferência
 //     <button data-pix-copy hidden>…</button>      sem JS fica escondido e a chave segue visível como texto
 //     <p data-pix-status role="status">…</p>       região anunciada pelo leitor de tela
 //     <div data-pix-fallback></div>                (opcional) recebe o campo de cópia manual
@@ -47,7 +47,7 @@ export function initPixCopy(root) {
   const handler = async () => {
     win.clearTimeout(resetTimer);
     fallbackHost.querySelector('.copy-fallback')?.remove();
-    const result = await copyPixKey(keyEl.textContent.trim(), { navigator: win.navigator, document: doc }, { container: fallbackHost });
+    const result = await copyPixKey(keyEl.dataset.pixValue ?? keyEl.textContent.trim(), { navigator: win.navigator, document: doc }, { container: fallbackHost });
     announce(result.message);
     if (result.status === COPY_STATUS.COPIED) {
       setState('copied');

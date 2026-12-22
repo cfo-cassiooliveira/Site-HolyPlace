@@ -15,10 +15,12 @@ describe('support page content', () => {
     expect(ids).toEqual(['porque', 'como-apoiar', 'pix', 'voluntarios', 'transparencia', 'paroquia']);
   });
 
-  it('never invents a PIX key: the key is a marked placeholder', () => {
+  it('shows the official CNPJ PIX key formatted and copies only its digits', () => {
     const key = main.querySelector('[data-pix-key]');
-    expect(key.dataset.pending).toBe('PC-04');
-    expect(key.textContent).toBe('chave-pix-a-confirmar');
+    expect(key.hasAttribute('data-pending')).toBe(false);
+    expect(key.textContent).toBe('50.853.557/0001-43');
+    expect(key.dataset.pixValue).toBe('50853557000143');
+    expect(main.querySelector('.pix-card__payee').textContent).toContain('HOLY PLACE');
   });
 
   it('keeps the copy button hidden without JavaScript and the key as selectable text', () => {
