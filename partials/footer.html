@@ -1,7 +1,7 @@
 <footer class="site-footer" data-surface="dark">
   <div class="container-site site-footer__grid">
     <div class="site-footer__brand">
-      <p class="brand brand--footer"><span class="brand__mark"><svg class="brand__shepherd" aria-hidden="true" focusable="false"><use href="#i-shepherd"/></svg></span><span class="brand__text"><span class="brand__tagline">Missão Católica</span> <span class="brand__name">Holy Place</span></span></p>
+      <p class="brand brand--footer"><span class="brand__mark"><img class="brand__shepherd" src="{{page.base}}images/brand/shepherd-line.webp" alt="" width="424" height="640" loading="lazy" decoding="async"></span><span class="brand__text"><span class="brand__tagline">Missão Católica</span> <span class="brand__name">Holy Place</span></span></p>
       <p class="site-footer__sign">Hey, Holy!</p>
       <p class="site-footer__small">{{site.tagline}}</p>
     </div>
@@ -19,10 +19,14 @@
       </ul>
     </div>
     <div class="site-footer__contact">
-      <h2 class="site-footer__title">Contato</h2>
+      <h2 class="site-footer__title">Nossa Igreja</h2>
+      <ul class="site-footer__list">
+        {{#each site.church where="group:links"}}<li><a class="footer-link" href="{{url}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-church"/></svg><span>{{label}}</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>{{/each}}
+      </ul>
+      <h2 class="site-footer__title site-footer__title--next">Contato</h2>
       <ul class="site-footer__list">
         <li><a class="footer-link" href="{{site.contact.whatsapp}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>Falar no WhatsApp</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
-        <li><a class="footer-link pending-host" data-pending="PC-05" href="{{site.contact.email}}">Mandar um e-mail</a></li>
+        <li><a class="footer-link" href="{{site.contact.email}}">Mandar um e-mail</a></li>
       </ul>
     </div>
   </div>

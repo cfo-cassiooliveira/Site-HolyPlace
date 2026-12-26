@@ -1,7 +1,7 @@
-// Gera as artes de prévia (OG, 1200×630 JPG) e os ícones do site a partir dos tokens e do símbolo do Bom Pastor.
+// Gera as artes de prévia (OG, 1200×630 JPG) e os ícones do site a partir dos tokens e do Bom Pastor do logo oficial.
 // Uso: node scripts/render-og.mjs [--only og|icons] [--version N] [--photo <imagem>] [--root <pasta>]
 //   --photo gera TAMBÉM variantes com foto de fundo em images/photos/og/ (pasta ignorada pelo git: só protótipo local).
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
@@ -11,7 +11,7 @@ export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 /** Meta de peso do JPG (plan.md §8); o teste de prévia falha só acima de 300 KB. */
 export const OG_TARGET_BYTES = 200 * 1024;
-export const DEFAULT_VERSION = 1;
+export const DEFAULT_VERSION = 2;
 export const DEFAULT_PHOTO = 'images/photos/hero/hero-009-1920.jpg';
 const JPEG_QUALITIES = [88, 84, 80, 76, 70, 64, 58, 50];
 
@@ -23,16 +23,24 @@ export const OG_VARIANTS = {
   support: { title: 'Apoie', line: 'Ajude o Holy Place a ir mais longe' },
 };
 
-/** Tamanhos dos ícones PNG: nome -> {size, rounded, ratio (altura do símbolo / lado)}. */
+/** Arte dos ícones: Bom Pastor do logo oficial, figura branca com traço azul-marinho e fundo transparente. */
+export const ICON_ART = 'og-templates/shepherd-icon.png';
+
+/** Enquadramentos da arte no ícone, em frações do lado: largura da figura e posição do canto superior esquerdo. */
+const BUST = { width: 1.4, x: -0.1, y: 0.02 };
+const HEAD = { width: 1.4, x: -0.1, y: -0.08 };
+/** Maskable: rosto e auréola dentro da zona segura central (80% do lado); o fundo sangra. */
+const SAFE = { width: 1, x: 0.07, y: 0.13 };
+
+/** Ícones PNG: nome -> {size, rounded, crop, sharpen (só nos tamanhos de aba, para o traço não virar borrão)}. */
 export const ICON_SPECS = {
-  'favicon-16.png': { size: 16, rounded: true, ratio: 0.8, stroke: 1.3 },
-  'favicon-32.png': { size: 32, rounded: true, ratio: 0.8, stroke: 1.3 },
-  'favicon-48.png': { size: 48, rounded: true, ratio: 0.8, stroke: 1.3 },
-  'apple-touch-icon.png': { size: 180, rounded: false, ratio: 0.66 },
-  'icon-192.png': { size: 192, rounded: true, ratio: 0.72 },
-  'icon-512.png': { size: 512, rounded: true, ratio: 0.72 },
-  // Maskable: sangra total e símbolo dentro da zona segura central (80% do lado).
-  'icon-maskable-512.png': { size: 512, rounded: false, ratio: 0.56 },
+  'favicon-16.png': { size: 16, rounded: true, crop: HEAD, sharpen: 0.7 },
+  'favicon-32.png': { size: 32, rounded: true, crop: HEAD, sharpen: 0.6 },
+  'favicon-48.png': { size: 48, rounded: true, crop: HEAD, sharpen: 0.5 },
+  'apple-touch-icon.png': { size: 180, rounded: false, crop: BUST },
+  'icon-192.png': { size: 192, rounded: true, crop: BUST },
+  'icon-512.png': { size: 512, rounded: true, crop: BUST },
+  'icon-maskable-512.png': { size: 512, rounded: false, crop: SAFE },
 };
 
 /** Lê as variáveis de `:root` de um CSS de tokens, resolvendo `var(--outro)`. */
@@ -55,51 +63,27 @@ export function tokenValue(tokens, name) {
   return value;
 }
 
-/** Extrai `{viewBox, inner}` do `<symbol id="i-shepherd">` do HTML; null se não existir. */
-export function extractShepherd(html) {
-  const m = /<symbol id="i-shepherd" viewBox="([^"]+)">([\s\S]*?)<\/symbol>/.exec(html);
-  return m ? { viewBox: m[1], inner: m[2] } : null;
-}
-
-/** Procura o símbolo em index.html e nos partials (o sprite pode migrar para um partial). */
-export async function loadShepherd(root) {
-  const files = ['index.html'];
-  try {
-    for (const f of await readdir(join(root, 'partials'))) if (f.endsWith('.html')) files.push(`partials/${f}`);
-  } catch {
-    // Sem pasta partials ainda: vale só o index.html.
+/** Ícone quadrado: arte recortada sobre o fundo da marca. Monta em 1024 px e só então reduz ao tamanho final. */
+export async function renderIcon(art, { background, size, rounded, crop, sharpen }) {
+  const side = 1024;
+  const figure = await sharp(art).resize({ width: Math.round(side * crop.width) }).png().toBuffer({ resolveWithObject: true });
+  const [x, y] = [Math.round(side * crop.x), Math.round(side * crop.y)];
+  // O sharp não aceita composição que ultrapassa a base: recorta antes a parte visível.
+  const visible = await sharp(figure.data).extract({
+    left: Math.max(0, -x),
+    top: Math.max(0, -y),
+    width: Math.min(figure.info.width - Math.max(0, -x), side - Math.max(0, x)),
+    height: Math.min(figure.info.height - Math.max(0, -y), side - Math.max(0, y)),
+  }).png().toBuffer();
+  const layers = [{ input: visible, left: Math.max(0, x), top: Math.max(0, y) }];
+  if (rounded) {
+    const mask = `<svg xmlns="http://www.w3.org/2000/svg" width="${side}" height="${side}"><rect width="${side}" height="${side}" rx="${side * 0.2}"/></svg>`;
+    layers.push({ input: Buffer.from(mask), blend: 'dest-in' });
   }
-  for (const file of files) {
-    try {
-      const found = extractShepherd(await readFile(join(root, file), 'utf8'));
-      if (found) return found;
-    } catch {
-      // Arquivo ausente: tenta o próximo.
-    }
-  }
-  throw new Error('Símbolo i-shepherd não encontrado em index.html nem em partials/');
-}
-
-/** Multiplica todos os `stroke-width` do símbolo (traços finos somem em ícones pequenos). */
-export function boostStroke(inner, factor) {
-  return inner.replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${+(w * factor).toFixed(2)}"`);
-}
-
-/** SVG avulso do símbolo, com a cor no lugar de currentColor. */
-export function shepherdSvg(shepherd, color) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${shepherd.viewBox}" fill="none" color="${color}">${shepherd.inner.replaceAll('currentColor', color)}</svg>`;
-}
-
-/** Ícone quadrado 64×64: fundo azul-marinho e símbolo off-white centralizado. `stroke` = espessura do traço em unidades do ícone (2,4 = proporção da marca). */
-export function iconSvg(shepherd, { background, foreground, rounded, ratio, stroke = 0.6 }) {
-  const [, , vbW, vbH] = shepherd.viewBox.split(' ').map(Number);
-  const height = 64 * ratio;
-  const scale = height / vbH;
-  const x = (64 - vbW * scale) / 2;
-  const y = (64 - height) / 2;
-  const inner = boostStroke(shepherd.inner.replaceAll('currentColor', foreground), stroke / scale);
-  const radius = rounded ? 14 : 0;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${background}"/><g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})">${inner}</g></svg>`;
+  const full = await sharp({ create: { width: side, height: side, channels: 4, background } }).composite(layers).png().toBuffer();
+  const icon = sharp(full).resize(size, size);
+  if (sharpen) icon.sharpen({ sigma: sharpen });
+  return icon.png({ compressionLevel: 9, palette: size > 48 }).toBuffer();
 }
 
 /** Monta um .ico com PNGs embutidos (suportado por todos os navegadores atuais). */
@@ -142,24 +126,25 @@ export function buildManifest({ themeColor, backgroundColor }) {
 }
 
 /** Gera ícones em `favicons/` e `site.webmanifest`; devolve os caminhos relativos gravados. */
-export async function generateIcons({ root, tokens, shepherd }) {
+export async function generateIcons({ root, tokens }) {
   const dir = join(root, 'favicons');
   await mkdir(dir, { recursive: true });
-  const colors = { background: tokenValue(tokens, '--color-navy-900'), foreground: tokenValue(tokens, '--color-offwhite') };
+  const themeColor = tokenValue(tokens, '--color-navy-900');
+  const background = tokenValue(tokens, '--color-orange-500');
+  const art = await readFile(join(root, ICON_ART));
   const written = [];
   const save = async (name, data) => {
     await writeFile(join(dir, name), data);
     written.push(`favicons/${name}`);
   };
 
-  await save('favicon.svg', iconSvg(shepherd, { ...colors, rounded: true, ratio: 0.8, stroke: 1 }));
   const pngs = {};
   for (const [name, spec] of Object.entries(ICON_SPECS)) {
-    pngs[name] = await sharp(Buffer.from(iconSvg(shepherd, { ...colors, ...spec })), { density: 384 }).resize(spec.size, spec.size).png({ compressionLevel: 9 }).toBuffer();
+    pngs[name] = await renderIcon(art, { background, ...spec });
     await save(name, pngs[name]);
   }
-  await save('favicon.ico', buildIco([{ size: 32, png: pngs['favicon-32.png'] }, { size: 48, png: pngs['favicon-48.png'] }]));
-  const manifest = buildManifest({ themeColor: colors.background, backgroundColor: colors.background });
+  await save('favicon.ico', buildIco([16, 32, 48].map((size) => ({ size, png: pngs[`favicon-${size}.png`] }))));
+  const manifest = buildManifest({ themeColor, backgroundColor: themeColor });
   await writeFile(join(root, 'site.webmanifest'), `${JSON.stringify(manifest, null, 2)}\n`);
   written.push('site.webmanifest');
   return written;
@@ -170,11 +155,11 @@ export function escapeHtml(text) {
   return text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-/** Preenche os `{{campos}}` do modelo; campos terminados em `_html` e `shepherd` entram sem escape. */
+/** Preenche os `{{campos}}` do modelo; campos terminados em `_html` entram sem escape. */
 export function fillTemplate(template, values) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`Campo do modelo sem valor: ${key}`);
-    return key.endsWith('_html') || key === 'shepherd' ? values[key] : escapeHtml(values[key]);
+    return key.endsWith('_html') ? values[key] : escapeHtml(values[key]);
   });
 }
 
@@ -193,13 +178,11 @@ export function ogFileName(variant, version, withPhoto = false) {
 }
 
 /** Renderiza uma variante no Chromium e devolve o JPG. */
-async function renderVariant(page, { root, template, shepherd, tokens, variant, photo }) {
+async function renderVariant(page, { root, template, variant, photo }) {
   const text = OG_VARIANTS[variant];
-  const color = tokenValue(tokens, '--color-white');
   const html = fillTemplate(template, {
     variant,
     modifier: photo ? 'og--photo' : '',
-    shepherd: shepherdSvg(shepherd, color),
     title: text.title,
     line: text.line,
     photo_html: photo ? `<img class="og__photo" alt="" src="${pathToFileURL(join(root, photo)).href}">` : '',
@@ -216,7 +199,7 @@ async function renderVariant(page, { root, template, shepherd, tokens, variant, 
 }
 
 /** Gera as artes OG (e as variantes com foto, se `photo`); devolve os caminhos relativos gravados. */
-export async function generateOg({ root, tokens, shepherd, version, photo }) {
+export async function generateOg({ root, version, photo }) {
   const template = await readFile(join(root, 'og-templates', 'og.html'), 'utf8');
   const browser = await chromium.launch();
   const written = [];
@@ -225,7 +208,7 @@ export async function generateOg({ root, tokens, shepherd, version, photo }) {
     for (const variant of Object.keys(OG_VARIANTS)) {
       const jobs = [{ withPhoto: false, dir: 'images/og' }, ...(photo ? [{ withPhoto: true, dir: 'images/photos/og' }] : [])];
       for (const { withPhoto, dir } of jobs) {
-        const jpg = await renderVariant(page, { root, template, shepherd, tokens, variant, photo: withPhoto ? photo : null });
+        const jpg = await renderVariant(page, { root, template, variant, photo: withPhoto ? photo : null });
         await mkdir(join(root, dir), { recursive: true });
         const target = join(root, dir, ogFileName(variant, version, withPhoto));
         await writeFile(target, jpg);
@@ -263,10 +246,9 @@ export function parseArgs(argv) {
 export async function main(argv = process.argv.slice(2), log = console.log) {
   const opts = parseArgs(argv);
   const tokens = parseTokens(await readFile(join(opts.root, 'css', 'tokens.css'), 'utf8'));
-  const shepherd = await loadShepherd(opts.root);
   const written = [];
-  if (opts.only !== 'og') written.push(...(await generateIcons({ root: opts.root, tokens, shepherd })));
-  if (opts.only !== 'icons') written.push(...(await generateOg({ root: opts.root, tokens, shepherd, version: opts.version, photo: opts.photo })));
+  if (opts.only !== 'og') written.push(...(await generateIcons({ root: opts.root, tokens })));
+  if (opts.only !== 'icons') written.push(...(await generateOg({ root: opts.root, version: opts.version, photo: opts.photo })));
   for (const file of written) log(file);
   return written;
 }

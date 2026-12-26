@@ -28,8 +28,10 @@
 
 .story-card__body {
   position: relative;
-  padding: var(--space-6) var(--space-5) var(--space-5);
-  background: linear-gradient(to top, color-mix(in srgb, var(--color-navy-900) 92%, transparent) 55%, transparent);
+  padding: var(--space-8) var(--space-5) var(--space-5);
+
+  /* O trecho denso vai até acima do título: há foto com altar branco logo atrás dele. */
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-navy-900) 92%, transparent) 55%, color-mix(in srgb, var(--color-navy-900) 72%, transparent) calc(100% - var(--space-8)), transparent);
 }
 
 .story-card__kicker {
@@ -49,6 +51,15 @@
 
 .story-card__text {
   margin-block: var(--space-2) var(--space-4);
+}
+
+/* Frase em tom de citação, sobre a foto (Home e Quem somos). */
+.story-card__text--quote {
+  font-family: var(--font-quote);
+  font-size: calc(var(--text-base) * 1.05);
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
 }
 
 /* Card de anúncio: laranja da marca, texto azul-marinho. */

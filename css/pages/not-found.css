@@ -53,7 +53,7 @@
   inset-block-end: 1.25rem;
   inset-inline-start: 22%;
   inline-size: clamp(7rem, 30%, 11rem);
-  aspect-ratio: 64 / 80;
+  aspect-ratio: 425 / 640;
   transform-origin: 50% 100%;
 }
 
@@ -61,15 +61,14 @@
   position: relative;
   inline-size: 100%;
   block-size: 100%;
-  color: var(--color-sky-100);
 }
 
-/* Brilho da auréola: posicionado sobre o círculo do símbolo (centro em 32/64 e 20/80). */
+/* Brilho da auréola: posicionado sobre o círculo do desenho (centro a 44% da largura e 23,5% da altura). */
 .lost__halo {
   position: absolute;
-  inset-block-start: -6%;
-  inset-inline-start: 5%;
-  inline-size: 90%;
+  inset-block-start: -9.5%;
+  inset-inline-start: -6%;
+  inline-size: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--color-yellow-400) 70%, transparent) 0%, color-mix(in srgb, var(--color-yellow-400) 22%, transparent) 45%, transparent 70%);

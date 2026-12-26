@@ -578,6 +578,16 @@ Ajustes de forma propostos, que só entram com o ok do usuário/Lucas (PC-19): "
 católico brasileiro, "Lc 15,4" e "Mt 18,20" (o texto traz "Mt.18-20", mas a frase citada é o versículo 20);
 "como fundadores o casal" (concordância).
 
+### Conteúdo do site antigo (confirmado pelo usuário em 26/12/2026)
+
+- **Capela** (em `/missions/#capela`): sede da missão, na Capela da Santa Casa de Misericórdia e Asilo dos Pobres de
+  Batatais, confiada pelo Padre Pedro, pároco do Santuário Bom Jesus da Cana Verde, com os administradores do hospital.
+  Visita e atendimento espiritual de segunda a sexta, 13h às 17h; Santíssimo exposto às quintas; vigília na última
+  sexta-feira do mês, das 23h59 até cerca de 6h ou 7h. **Não publicar** a frase sobre vínculo com paróquias.
+- **Doce caseiro** (em `/support/#doce-caseiro`): ideia da Neusa, mãe da Amanda; vendas nas ruas duas vezes ao mês.
+- Autorizado citar a Neusa e o Padre Pedro.
+- **Rodapé**: links da Arquidiocese de Ribeirão Preto e do Vaticano em "Nossa Igreja", acima de "Contato", fora do `sameAs` (não são perfis da missão).
+
 ### Na mídia (fontes enviadas pelo usuário)
 
 | Data | Veículo | Programa | Link | Uso no site |
@@ -647,16 +657,16 @@ trocar fotos de edições):
 
 | ID | Pendência |
 |---|---|
-| PC-01 | Logo vetorial (SVG), versões com e sem "5 anos", cores exatas da marca |
+| PC-01 | Desde 26/12/2026 a marca usa o Bom Pastor do logo oficial em traço branco (`images/brand/`), escolhido pelo usuário; Lucas aprova as partes recriadas na extração. Ainda falta: logo vetorial (SVG), versões com e sem "5 anos", cores exatas da marca |
 | PC-02 | Data, local, programação e atrações da 6ª edição; se continua gratuita; regras do camping |
 | PC-03 | Link oficial de inscrição/camping |
-| PC-04 | ~~Chave PIX oficial~~ **resolvido em 22/12/2026**: CNPJ 50.853.557/0001-43, favorecido HOLY PLACE (Sicoob); pendentes: link da loja, forma de voluntariado |
+| PC-04 | ~~Chave PIX oficial~~ **resolvido em 22/12/2026**: CNPJ 50.853.557/0001-43, favorecido HOLY PLACE (Sicoob); pendentes: link da loja, preços e fotos dos produtos, forma de voluntariado |
 | PC-05 | Domínio e conta de hospedagem |
 | PC-06 | Textos oficiais aprovados (missões, "Primeira vez?", FAQ), gírias permitidas/proibidas. **História/"Sobre" recebida em 22/12/2026** (seção acima), faltando só PC-19 |
 | PC-07 | Datas/locais das edições 2ª a 4ª e números de impacto confirmados |
 | PC-08 | Seleção de fotos dos Drives, com triagem de crianças (RN-06) e autorização de uso |
 | PC-09 | Depoimentos e vídeos curtos de jovens com autorização (RN-07) |
-| PC-10 | Confirmação do WhatsApp oficial (+55 16 99438-8663) e do canal do Grupo de Sábado (dia, horário, local) |
+| PC-10 | ~~WhatsApp oficial~~ **confirmado em 26/12/2026** (+55 16 99438-8663), assim como o e-mail holyplacebatatais@gmail.com; pendente: Grupo de Sábado (dia, horário, local) |
 | PC-11 | Agenda de missões futuras; posts para a faixa do Instagram |
 | PC-12 | Corte do aftermovie do 5º Holy Place (se existir) para o hero |
 | PC-13 | Legendas dos vídeos (as automáticas do YouTube revisadas ou arquivos próprios) |

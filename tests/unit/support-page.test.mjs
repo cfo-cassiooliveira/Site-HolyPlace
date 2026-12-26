@@ -12,7 +12,7 @@ describe('support page content', () => {
   it('has a single h1 and the sections of the journey in order', () => {
     expect(doc.querySelectorAll('h1')).toHaveLength(1);
     const ids = [...main.querySelectorAll(':scope > section')].map((section) => section.id).filter(Boolean);
-    expect(ids).toEqual(['porque', 'como-apoiar', 'pix', 'voluntarios', 'transparencia', 'paroquia']);
+    expect(ids).toEqual(['porque', 'como-apoiar', 'doce-caseiro', 'pix', 'voluntarios', 'transparencia', 'paroquia']);
   });
 
   it('shows the official CNPJ PIX key formatted and copies only its digits', () => {
@@ -35,6 +35,12 @@ describe('support page content', () => {
     expect(shop.disabled).toBe(true);
     expect(shop.dataset.pending).toBe('PC-04');
     expect(main.querySelector('.way--shop a')).toBeNull();
+  });
+
+  it('tells the homemade sweet story with the confirmed facts', () => {
+    const text = main.querySelector('#doce-caseiro').textContent.replace(/\s+/g, ' ');
+    expect(text).toContain('Neusa, mãe da fundadora Amanda');
+    expect(text).toContain('2 vezes ao mês');
   });
 
   it('links to missions, WhatsApp and Instagram from the official data', () => {

@@ -10,7 +10,7 @@
 
 export const STAGGER_STEP_MS = 90;
 export const STAGGER_MAX_STEPS = 8;
-export const REVEAL_DURATION_MS = 800;
+export const REVEAL_DURATION_MS = 560;
 export const COUNT_DURATION_MS = 1600;
 export const MOTION_CLASS = 'js-motion';
 export const REVEALED_CLASS = 'is-revealed';

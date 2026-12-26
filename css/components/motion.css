@@ -4,12 +4,12 @@
  * Regras de ouro:
  *  - Nada fica escondido sem JS: a classe `js-motion` no <html> só é posta pelo js/motion-boot.js
  *    (e retirada se o módulo principal não assumir). Sem JS ou com movimento reduzido, tudo aparece.
- *  - Só transform e opacity animam; nada pisca; sem mudança de layout (CLS zero).
+ *  - Só transform e opacity animam (exceção: clip-path nos títulos manuscritos); nada pisca; sem mudança de layout (CLS zero).
  *  - Efeitos de passar o mouse só em @media (hover: hover).
  */
 
 :root {
-  --motion-reveal-duration: 800ms;
+  --motion-reveal-duration: 560ms;
   --motion-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --parallax-scale: 1.16;
 }
@@ -445,4 +445,65 @@
 
 .marquee-band .marquee__group li:nth-child(even) {
   color: var(--color-yellow-400);
+}
+
+/*
+ * ---------- Efeitos presos à rolagem (CSS puro, sem JS) ----------
+ * Quem controla o avanço é a pessoa: parou de rolar, parou o movimento. Sem suporte, nada muda na página.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Barra fina no topo que mostra quanto da página já passou. */
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: var(--z-float);
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 4px;
+      background: linear-gradient(90deg, var(--color-orange-500), var(--color-yellow-400));
+      pointer-events: none;
+      transform-origin: 0 50%;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* A abertura recua e se apaga enquanto a próxima seção sobe. */
+    .hero__inner,
+    .page-hero__inner {
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 5svh 75svh;
+    }
+
+    /* Títulos manuscritos aparecem da esquerda para a direita, como se estivessem sendo escritos. */
+    main h2.font-script {
+      animation: script-write ease-out both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 24%;
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    opacity: 0.15;
+    transform: translate3d(0, 5rem, 0) scale(0.94);
+  }
+}
+
+@keyframes script-write {
+  from {
+    clip-path: inset(-25% 105% -25% -5%);
+  }
+
+  to {
+    clip-path: inset(-25% -5% -25% -5%);
+  }
 }

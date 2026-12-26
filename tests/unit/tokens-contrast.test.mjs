@@ -225,7 +225,7 @@ describe('base.css', () => {
   it('uses font-display: swap on every web font', () => {
     const faces = baseCss.match(/@font-face\s*{[^}]*}/g) ?? [];
     const webFaces = faces.filter((f) => f.includes('woff2'));
-    expect(webFaces).toHaveLength(2);
+    expect(webFaces).toHaveLength(3);
     for (const face of webFaces) expect(face).toContain('font-display: swap');
   });
 
@@ -238,21 +238,26 @@ describe('self-hosted fonts', () => {
   const dir = new URL('../../fonts/', import.meta.url);
   const woff2 = readdirSync(dir).filter((f) => f.endsWith('.woff2'));
 
-  it('has at most 2 valid woff2 families', () => {
-    expect(woff2).toHaveLength(2);
+  // Lora itálica: exceção pedida pelo responsável, só nas frases dos cartões da Home e de Quem somos (plan.md).
+  const quoteFont = 'lora-latin-500-italic.woff2';
+
+  it('has the 2 base families plus the quote font, all valid woff2', () => {
+    expect(woff2).toHaveLength(3);
+    expect(woff2).toContain(quoteFont);
     for (const f of woff2) expect(readFileSync(new URL(f, dir)).subarray(0, 4).toString('latin1')).toBe('wOF2');
   });
 
-  it('weighs at most 80 KB in total (LCP on 4G)', () => {
-    const total = woff2.reduce((sum, f) => sum + statSync(new URL(f, dir)).size, 0);
+  it('weighs at most 80 KB in the base fonts (LCP on 4G) and 24 KB in the quote font', () => {
+    const total = woff2.filter((f) => f !== quoteFont).reduce((sum, f) => sum + statSync(new URL(f, dir)).size, 0);
     expect(total).toBeLessThanOrEqual(80 * 1024);
+    expect(statSync(new URL(quoteFont, dir)).size).toBeLessThanOrEqual(24 * 1024);
   });
 
   it('records origin and license of each file in LICENSES.md', () => {
     const licenses = readFileSync(new URL('LICENSES.md', dir), 'utf8');
     for (const f of woff2) expect(licenses).toContain(f);
     expect(licenses).toContain('OFL-1.1');
-    for (const f of ['OFL-plus-jakarta-sans.txt', 'OFL-kaushan-script.txt']) {
+    for (const f of ['OFL-plus-jakarta-sans.txt', 'OFL-kaushan-script.txt', 'OFL-lora.txt']) {
       expect(licenses).toContain(f);
       expect(readFileSync(new URL(f, dir), 'utf8')).toMatch(/^Copyright .*SIL Open Font License/s);
     }

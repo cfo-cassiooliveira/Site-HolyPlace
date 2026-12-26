@@ -20,6 +20,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Lora;
+  src: url("../fonts/lora-latin-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
 /*
  * Fallbacks com métricas ajustadas (evitam salto de layout na troca por font-display: swap).
  * Método: ascent/descent/lineGap vêm da tabela hhea e unitsPerEm da tabela head de cada woff2

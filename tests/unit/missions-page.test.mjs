@@ -47,6 +47,17 @@ describe('missions page content', () => {
     expect(main.querySelector('.year-card__pending').dataset.pending).toBe('PC-10');
   });
 
+  it('shows the chapel with the confirmed schedule and without the parish bond sentence', () => {
+    const chapel = main.querySelector('#capela');
+    const schedule = [...chapel.querySelectorAll('.chapel__time')].map((item) => item.textContent.replace(/\s+/g, ' '));
+    expect(schedule).toHaveLength(3);
+    expect(schedule[0]).toMatch(/Segunda a sexta.*13h às 17h/);
+    expect(schedule[1]).toMatch(/Toda quinta-feira/);
+    expect(schedule[2]).toMatch(/Última sexta-feira do mês.*23h59/);
+    expect(chapel.textContent).toContain('Padre Pedro');
+    expect(chapel.textContent).not.toMatch(/vínculo/i);
+  });
+
   it('follows the content decisions: no missionaries and no partners', () => {
     const text = main.textContent;
     expect(text).not.toMatch(/mission[áa]rios?|yamaha/i);

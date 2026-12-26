@@ -62,9 +62,10 @@ describe('404 page', () => {
   });
 
   it('shows the Good Shepherd symbol, the quote and no photos', () => {
-    expect(main.querySelector('use[href="#i-shepherd"]')).not.toBeNull();
+    const images = [...main.querySelectorAll('img')].map((img) => img.getAttribute('src'));
+    expect(images).toEqual(['/images/brand/shepherd-line.webp']);
     expect(main.querySelector('.lost__quote footer').textContent).toBe('Lucas 15,4');
-    expect(main.querySelector('img, picture')).toBeNull();
+    expect(main.querySelector('picture')).toBeNull();
     expect(main.querySelector('.lost__scene').getAttribute('aria-hidden')).toBe('true');
   });
 

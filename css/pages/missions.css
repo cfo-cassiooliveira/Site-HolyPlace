@@ -497,6 +497,70 @@
   }
 }
 
+/* ---------- Capela ---------- */
+.chapel {
+  background: var(--color-navy-900);
+}
+
+.chapel__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.chapel__title {
+  color: var(--color-white);
+  font-size: var(--text-script-lg);
+}
+
+.chapel__text {
+  max-inline-size: 38rem;
+  color: var(--color-sky-100);
+}
+
+.chapel__action {
+  margin-block-start: var(--space-3);
+}
+
+.chapel__times {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapel__time {
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-lg);
+  background: var(--color-navy-800);
+}
+
+.chapel__time p {
+  margin: 0;
+  color: var(--color-sky-100);
+}
+
+.chapel__time-title {
+  margin-block-end: var(--space-1);
+  color: var(--color-white);
+  font-size: var(--text-lg);
+}
+
+.chapel__time .chapel__when {
+  margin-block-end: var(--space-1);
+  color: var(--color-yellow-400);
+  font-weight: var(--font-weight-black);
+}
+
+@media (width >= 992px) {
+  .chapel__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-8);
+  }
+}
+
 /* ---------- Agenda ---------- */
 .agenda-wrap {
   display: grid;

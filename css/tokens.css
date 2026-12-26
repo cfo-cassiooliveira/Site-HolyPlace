@@ -105,6 +105,7 @@
   /* ---------- Tipografia ---------- */
   --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
   --font-script: "Kaushan Script", "Kaushan Script Fallback", "Segoe Script", "Brush Script MT", cursive;
+  --font-quote: lora, georgia, "Times New Roman", serif; /* só em itálico: frases de citação */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;

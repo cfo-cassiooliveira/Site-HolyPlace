@@ -144,7 +144,8 @@ id="edition-data">` (dados para o JS) + JSON-LD `Event` (só com datas). Datas I
   foco = contorno ≥ 2 px com ≥ 3:1 nos fundos claro e escuro; branco sobre o laranja da marca é proibido como texto.
 - **Tipografia**: no máximo 2 famílias OFL self-hosted em `woff2` com subset latino: uma script (títulos afetivos ≥ 32 px)
   e uma sans com pesos bold/black (chamadas em caixa alta; corpo ≥ 16 px). Escala fluida com `clamp()`; pré-carregar só a
-  fonte do título do hero.
+  fonte do título do hero. Exceção pedida pelo responsável (26/12/2026): **Lora itálica 500** (`--font-quote`, ~22 KB, fora do carregamento inicial), só nas frases dos cartões
+  com foto da Home ("O que rola no Holy Place") e de "Quem somos" ("Pregação, oração e música").
 - **Tokens também para**: espaçamento (base 4/8), raio, sombras, z-index, breakpoints, movimento (`--motion-duration-*`,
   `--motion-ease-*`) e larguras (`--content-max`, `--text-max: 70ch`).
 - **Linguagem visual**: seções escuras/claras alternadas, gradiente sutil azul-marinho → laranja, fotos grandes com recortes
@@ -237,7 +238,7 @@ id="edition-data">` (dados para o JS) + JSON-LD `Event` (só com datas). Datas I
   abertas.
 - **Servidor**: página e imagem com 200 direto (canonical com barra final, sem redirects), `Content-Type: image/jpeg`;
   robots.txt não bloqueia `facebookexternalhit` nem `WhatsApp`.
-- **Ícones**: `favicon.svg`, `favicon.ico`, PNG 16/32, `apple-touch-icon.png` 180×180, ícones 192/512 (+ `maskable`) no
+- **Ícones** (Bom Pastor do logo oficial sobre laranja, gerados por `npm run og:render -- --only icons`): `favicon.ico`, PNG 16/32/48, `apple-touch-icon.png` 180×180, ícones 192/512 (+ `maskable`) no
   `site.webmanifest` (`name`, `short_name`, `theme_color`, `background_color`). Provisórios a partir da foto de perfil até
   o logo vetorial (PC-01, `data-pending`).
 - **Teste** `tests/unit/open-graph.test.mjs`: para cada página do `sitemap.xml`, todas as tags do RNF-06, URL absoluta

@@ -11,6 +11,15 @@ const byType = (type) => jsonLd.find((item) => item['@type'] === type);
 const visibleText = doc.querySelector('main').textContent;
 
 describe('about page: content decisions', () => {
+  it('styles the three pillar cards as quotes, like the home cards', () => {
+    expect(doc.querySelectorAll('.tripod .story-card__text--quote')).toHaveLength(3);
+  });
+
+  it('shows the approved text of the music card', () => {
+    const card = [...doc.querySelectorAll('.story-card')].find((item) => item.querySelector('.story-card__title').textContent === 'Música');
+    expect(card.querySelector('.story-card__text').textContent).toBe('Cada acorde, uma oração. Cada canção, um encontro com Deus.');
+  });
+
   it('mentions Saint Joseph as patron, the archdiocese and the founders', () => {
     expect(visibleText).toMatch(/São José/);
     expect(visibleText).toMatch(/Arquidiocese de Ribeirão Preto/);

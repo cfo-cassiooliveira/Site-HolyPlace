@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import { render, sync } from '../../scripts/sync-shared.mjs';
 
@@ -38,6 +39,20 @@ describe('social links (single source)', () => {
     for (const url of urls) {
       expect(url).toMatch(/^https:\/\//);
       expect(url).not.toMatch(/__cft__|__tn__|fbclid|utm_|igsh|is_from_webapp|sender_device|[?&]si=|\/intl-[a-z]{2}\//);
+    }
+  });
+
+  it('links the archdiocese and the Vatican in every footer, but never as profiles of the mission', () => {
+    const churchUrls = site.church.map((entry) => entry.url);
+    expect(churchUrls).toEqual(['https://arquidioceserp.org.br', 'https://www.vatican.va']);
+    for (const url of churchUrls) expect(site.organization.sameAs).not.toContain(url);
+    for (const path of Object.keys(site.pages)) {
+      const footer = new JSDOM(readFileSync(join(root, path), 'utf8')).window.document.querySelector('footer.site-footer');
+      const hrefs = [...footer.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+      expect(hrefs, path).toEqual(expect.arrayContaining(churchUrls));
+      const titles = [...footer.querySelectorAll('.site-footer__title')].map((node) => node.textContent);
+      expect(titles, path).toEqual(['Navegue', 'Redes oficiais', 'Nossa Igreja', 'Contato']);
+      expect(hrefs, path).toContain('mailto:holyplacebatatais@gmail.com');
     }
   });
 

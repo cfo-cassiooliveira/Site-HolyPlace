@@ -308,6 +308,19 @@
   }
 }
 
+/* Três colunas estreitas: reserva as linhas da frase mais longa, para os títulos ficarem alinhados. */
+@media (768px <= width < 960px) {
+  .tripod .story-card__text {
+    min-block-size: 5lh;
+  }
+}
+
+@media (960px <= width < 1280px) {
+  .tripod .story-card__text {
+    min-block-size: 3lh;
+  }
+}
+
 @media (width >= 1200px) {
   .tripod .story-card {
     aspect-ratio: 3 / 4;
@@ -660,10 +673,8 @@
 }
 
 .founders__mark {
-  inline-size: 38%;
+  inline-size: 52%;
   block-size: auto;
-  aspect-ratio: 64 / 80;
-  color: color-mix(in srgb, var(--color-white) 85%, transparent);
 }
 
 .founders__caption {

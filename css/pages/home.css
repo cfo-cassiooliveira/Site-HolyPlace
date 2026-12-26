@@ -177,3 +177,180 @@ main {
     margin-block-end: var(--space-4);
   }
 }
+
+/* ---------- O chamado: cena presa à tela que se acende conforme a rolagem ---------- */
+
+/* Sem suporte a animação por rolagem (ou com movimento reduzido) é uma seção comum, com tudo aceso. */
+.calling {
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.calling__stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: 100vh; /* fallback sem svh */
+  min-block-size: 100svh;
+  padding-block: calc(var(--header-h) + var(--space-4)) calc(var(--dock-h) + var(--space-5));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.calling__glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 60% at 50% 100%, color-mix(in srgb, var(--color-orange-500) 60%, transparent), transparent 72%);
+  transform-origin: 50% 100%;
+}
+
+.calling__grid {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+.calling__shepherd {
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: min(38svh, 40rem);
+  object-fit: contain;
+}
+
+.calling__title {
+  margin-block-end: var(--space-4);
+  color: var(--color-white);
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+}
+
+.calling__line {
+  display: block;
+}
+
+.calling__line--you {
+  color: var(--color-yellow-400);
+  font-size: var(--text-script-xl);
+  font-weight: var(--font-weight-regular);
+}
+
+.calling__source {
+  max-inline-size: 12rem; /* no celular, não passa por baixo do WhatsApp flutuante */
+  margin: 0 auto;
+  color: var(--color-text-muted-on-dark);
+}
+
+@media (width >= 768px), (height <= 500px) {
+  .calling__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-7);
+    text-align: start;
+  }
+
+  .calling__copy {
+    justify-self: start;
+  }
+
+  .calling__source {
+    max-inline-size: none;
+    margin-inline: 0;
+  }
+
+  .calling__shepherd {
+    block-size: min(66svh, 40rem);
+  }
+}
+
+@media (height <= 500px) {
+  .calling__title {
+    font-size: var(--text-2xl);
+  }
+
+  .calling__line--you {
+    font-size: var(--text-script-md);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .calling {
+      block-size: 190vh; /* fallback sem svh */
+      block-size: 190svh;
+      view-timeline: --calling block;
+    }
+
+    .calling__stage {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100vh; /* fallback sem svh */
+      block-size: 100svh;
+    }
+
+    .calling__shepherd,
+    .calling__glow,
+    .calling__line,
+    .calling__source {
+      /* Saída suave e trechos que se sobrepõem: um movimento emenda no outro, sem paradas. */
+      animation: calling-light cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      animation-timeline: --calling;
+    }
+
+    .calling__shepherd {
+      animation-name: calling-arrive;
+      animation-range: entry 25% contain 30%;
+    }
+
+    .calling__glow {
+      animation-name: calling-glow;
+      animation-range: contain 20% contain 75%;
+    }
+
+    .calling__line {
+      animation-range: entry 70% contain 14%;
+    }
+
+    .calling__line:nth-child(2) {
+      animation-range: contain 8% contain 36%;
+    }
+
+    .calling__line--you {
+      animation-name: calling-you;
+      animation-range: contain 30% contain 64%;
+    }
+
+    .calling__source {
+      animation-range: contain 52% contain 76%;
+    }
+  }
+}
+
+@keyframes calling-light {
+  from {
+    opacity: 0.12;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+}
+
+@keyframes calling-you {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-6deg);
+  }
+}
+
+@keyframes calling-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12%, 0) scale(0.72);
+  }
+}
+
+@keyframes calling-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

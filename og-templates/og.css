@@ -76,15 +76,8 @@
 }
 
 .og__mark {
-  color: var(--color-white);
-  inline-size: 120px;
-  block-size: 150px;
-  margin-block-end: 22px;
-}
-
-.og__mark svg {
-  inline-size: 100%;
-  block-size: 100%;
+  block-size: 236px;
+  margin-block-end: 14px;
 }
 
 .og__tagline {

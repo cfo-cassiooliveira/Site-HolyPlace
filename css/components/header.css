@@ -59,15 +59,14 @@
   text-decoration: none;
 }
 
-/* Símbolo do Bom Pastor + escrita manuscrita, como na marca da missão (provisório até o logo oficial, PC-01). */
+/* Símbolo do Bom Pastor + escrita manuscrita, como na marca da missão. */
 .brand__mark {
   display: inline-flex;
-  color: var(--color-white);
 }
 
 .brand__shepherd {
-  inline-size: 2.4rem;
-  block-size: 3rem;
+  inline-size: auto;
+  block-size: 3.25rem;
 }
 
 .brand__text {

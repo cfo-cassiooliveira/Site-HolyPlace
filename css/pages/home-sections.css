@@ -510,6 +510,18 @@
   flex: 0 0 clamp(13rem, 60vw, 17.5rem);
 }
 
+/* Altura mínima em linhas: mantém os títulos vizinhos alinhados mesmo com frases de tamanhos diferentes. */
+.moments__track .story-card__text--quote {
+  min-block-size: 3lh;
+}
+
+/* Em celular bem estreito as frases maiores ocupam quatro linhas. */
+@media (width < 375px) {
+  .moments__track .story-card__text--quote {
+    min-block-size: 4lh;
+  }
+}
+
 .story-card picture {
   position: absolute;
   inset: 0;

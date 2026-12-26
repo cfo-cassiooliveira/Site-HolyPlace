@@ -1,16 +1,15 @@
 // @vitest-environment node
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
-  boostStroke, buildIco, buildManifest, encodeJpegWithin, escapeHtml, extractShepherd, fillTemplate, iconSvg,
-  loadShepherd, main, OG_TARGET_BYTES, OG_VARIANTS, ogFileName, parseArgs, parseTokens, shepherdSvg, tokenValue,
+  buildIco, buildManifest, encodeJpegWithin, escapeHtml, fillTemplate, ICON_ART,
+  main, OG_TARGET_BYTES, OG_VARIANTS, ogFileName, parseArgs, parseTokens, renderIcon, tokenValue,
 } from '../../scripts/render-og.mjs';
 
 const REPO = join(import.meta.dirname, '..', '..');
-const SYMBOL = '<symbol id="i-shepherd" viewBox="0 0 64 80"><g stroke="currentColor" stroke-width="2.4"><path d="M0 0L9 9" stroke-width="1.6"/></g></symbol>';
 
 describe('tokens', () => {
   it('lê valores e resolve var() encadeado', () => {
@@ -27,37 +26,21 @@ describe('tokens', () => {
 
   it('o tokens.css real traz as cores usadas nas artes', async () => {
     const tokens = parseTokens(await readFile(join(REPO, 'css/tokens.css'), 'utf8'));
-    for (const name of ['--color-navy-900', '--color-offwhite', '--color-white']) expect(tokenValue(tokens, name)).toMatch(/^#/);
+    for (const name of ['--color-navy-900', '--color-orange-500', '--color-white']) expect(tokenValue(tokens, name)).toMatch(/^#/);
   });
 });
 
-describe('símbolo e ícones', () => {
-  it('extrai o símbolo e devolve null quando não existe', () => {
-    expect(extractShepherd(`<svg>${SYMBOL}</svg>`)).toMatchObject({ viewBox: '0 0 64 80' });
-    expect(extractShepherd('<svg></svg>')).toBeNull();
-  });
-
-  it('troca currentColor e multiplica a espessura do traço', () => {
-    const shepherd = extractShepherd(SYMBOL);
-    expect(shepherdSvg(shepherd, '#abc')).not.toContain('currentColor');
-    expect(boostStroke(shepherd.inner, 2)).toContain('stroke-width="4.8"');
-    const svg = iconSvg(shepherd, { background: '#000', foreground: '#fff', rounded: true, ratio: 0.5 });
-    expect(svg).toContain('rx="14"');
-    expect(iconSvg(shepherd, { background: '#000', foreground: '#fff', rounded: false, ratio: 0.5 })).toContain('rx="0"');
-  });
-
-  it('loadShepherd acha o símbolo em partials e falha sem ele', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'hp-shep-'));
-    try {
-      await expect(loadShepherd(dir)).rejects.toThrow('não encontrado');
-      await writeFile(join(dir, 'index.html'), '<html></html>');
-      await mkdir(join(dir, 'partials'));
-      await writeFile(join(dir, 'partials', 'sprite.html'), SYMBOL);
-      await writeFile(join(dir, 'partials', 'nota.txt'), 'ignorado');
-      expect((await loadShepherd(dir)).viewBox).toBe('0 0 64 80');
-    } finally {
-      await rm(dir, { recursive: true, force: true });
-    }
+describe('ícones', () => {
+  it('desenha o ícone com fundo da marca, figura visível e cantos só quando pedidos', async () => {
+    const art = await readFile(join(REPO, ICON_ART));
+    const spec = { background: '#f47321', size: 64, crop: { width: 1.4, x: -0.1, y: 0.02 } };
+    const pixels = async (rounded) => sharp(await renderIcon(art, { ...spec, rounded })).ensureAlpha().raw().toBuffer();
+    const [square, round] = [await pixels(false), await pixels(true)];
+    expect([...square.subarray(0, 4)]).toEqual([244, 115, 33, 255]);
+    expect(round[3]).toBe(0);
+    const colors = Array.from({ length: 64 * 64 }, (_, i) => square.subarray(i * 4, i * 4 + 3));
+    expect(colors.some(([r, g, b]) => r > 240 && g > 240 && b > 240)).toBe(true);
+    expect(colors.some(([r, g, b]) => r < 60 && g < 60 && b < 90)).toBe(true);
   });
 
   it('monta .ico com cabeçalho e entradas corretos', () => {
@@ -79,9 +62,9 @@ describe('símbolo e ícones', () => {
 });
 
 describe('modelo e imagem', () => {
-  it('preenche campos com escape e deixa passar _html e shepherd', () => {
-    const html = fillTemplate('{{a}}|{{x_html}}|{{shepherd}}', { a: '<b>"', x_html: '<i>', shepherd: '<svg/>' });
-    expect(html).toBe('&lt;b&gt;&quot;|<i>|<svg/>');
+  it('preenche campos com escape e deixa passar _html', () => {
+    const html = fillTemplate('{{a}}|{{x_html}}', { a: '<b>"', x_html: '<i>' });
+    expect(html).toBe('&lt;b&gt;&quot;|<i>');
     expect(() => fillTemplate('{{faltando}}', {})).toThrow('sem valor');
     expect(escapeHtml(`&'`)).toBe('&amp;&#39;');
   });
@@ -104,7 +87,7 @@ describe('modelo e imagem', () => {
 
 describe('argumentos', () => {
   it('usa padrões e aceita todas as opções', () => {
-    expect(parseArgs([])).toMatchObject({ only: 'all', version: 1, photo: null });
+    expect(parseArgs([])).toMatchObject({ only: 'all', version: 2, photo: null });
     expect(parseArgs(['--only', 'og', '--version', '3', '--photo', 'f.jpg', '--root', 'x'])).toEqual({ only: 'og', version: 3, photo: 'f.jpg', root: 'x' });
   });
 
@@ -127,7 +110,7 @@ describe('geração completa (Chromium real)', () => {
     await cp(join(REPO, 'css', 'tokens.css'), join(root, 'css', 'tokens.css'));
     await cp(join(REPO, 'fonts'), join(root, 'fonts'), { recursive: true });
     await cp(join(REPO, 'og-templates'), join(root, 'og-templates'), { recursive: true });
-    await writeFile(join(root, 'index.html'), `<svg>${await readShepherdSymbol()}</svg>`);
+    await cp(join(REPO, 'images', 'brand'), join(root, 'images', 'brand'), { recursive: true });
     await sharp({ create: { width: 1920, height: 1080, channels: 3, background: '#335577' } }).jpeg().toFile(join(root, 'foto.jpg'));
     logged = [];
     written = await main(['--root', root, '--version', '7', '--photo', 'foto.jpg'], (line) => logged.push(line));
@@ -136,12 +119,6 @@ describe('geração completa (Chromium real)', () => {
   afterAll(async () => {
     await rm(root, { recursive: true, force: true });
   });
-
-  /** Símbolo real do index.html do projeto. */
-  async function readShepherdSymbol() {
-    const { viewBox, inner } = await loadShepherd(REPO);
-    return `<symbol id="i-shepherd" viewBox="${viewBox}">${inner}</symbol>`;
-  }
 
   it('gera as artes 1200×630 JPG abaixo da meta, com e sem foto', async () => {
     for (const variant of Object.keys(OG_VARIANTS)) {
@@ -168,8 +145,7 @@ describe('geração completa (Chromium real)', () => {
       const meta = await sharp(join(root, 'favicons', file)).metadata();
       expect([meta.width, meta.height]).toEqual([size, size]);
     }
-    expect(await readFile(join(root, 'favicons/favicon.svg'), 'utf8')).toContain('<svg');
-    expect((await readFile(join(root, 'favicons/favicon.ico'))).readUInt16LE(4)).toBe(2);
+    expect((await readFile(join(root, 'favicons/favicon.ico'))).readUInt16LE(4)).toBe(3);
     const manifest = JSON.parse(await readFile(join(root, 'site.webmanifest'), 'utf8'));
     expect(manifest.icons).toHaveLength(3);
     expect(manifest.theme_color).toBe(parseTokens(await readFile(join(REPO, 'css/tokens.css'), 'utf8')).get('--color-navy-900'));
