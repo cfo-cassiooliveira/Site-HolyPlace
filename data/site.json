@@ -115,13 +115,15 @@
   "church": [
     {
       "id": "archdiocese",
-      "label": "Arquidiocese de Ribeirão Preto",
+      "label": "Arq. de Rib. Preto",
+      "note": "Arquidiocese de Ribeirão Preto, abre em nova aba",
       "group": "links",
       "url": "https://arquidioceserp.org.br"
     },
     {
       "id": "vatican",
       "label": "Vaticano",
+      "note": "abre em nova aba",
       "group": "links",
       "url": "https://www.vatican.va"
     }

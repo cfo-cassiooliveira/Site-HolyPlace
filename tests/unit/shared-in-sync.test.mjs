@@ -53,6 +53,9 @@ describe('social links (single source)', () => {
       const titles = [...footer.querySelectorAll('.site-footer__title')].map((node) => node.textContent);
       expect(titles, path).toEqual(['Navegue', 'Redes oficiais', 'Nossa Igreja', 'Contato']);
       expect(hrefs, path).toContain('mailto:holyplacebatatais@gmail.com');
+      // Nome curto na tela; o leitor de tela ouve o nome completo.
+      const archdiocese = footer.querySelector(`a[href="${churchUrls[0]}"]`);
+      expect(archdiocese.textContent.trim(), path).toBe('Arq. de Rib. Preto (Arquidiocese de Ribeirão Preto, abre em nova aba)');
     }
   });
 

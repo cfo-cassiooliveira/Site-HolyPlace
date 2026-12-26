@@ -277,8 +277,8 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .calling {
-      block-size: 190vh; /* fallback sem svh */
-      block-size: 190svh;
+      block-size: 160vh; /* fallback sem svh */
+      block-size: 160svh;
       view-timeline: --calling block;
     }
 

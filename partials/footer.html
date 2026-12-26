@@ -21,7 +21,7 @@
     <div class="site-footer__contact">
       <h2 class="site-footer__title">Nossa Igreja</h2>
       <ul class="site-footer__list">
-        {{#each site.church where="group:links"}}<li><a class="footer-link" href="{{url}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-church"/></svg><span>{{label}}</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>{{/each}}
+        {{#each site.church where="group:links"}}<li><a class="footer-link" href="{{url}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-church"/></svg><span>{{label}}</span><span class="visually-hidden"> ({{note}})</span></a></li>{{/each}}
       </ul>
       <h2 class="site-footer__title site-footer__title--next">Contato</h2>
       <ul class="site-footer__list">
