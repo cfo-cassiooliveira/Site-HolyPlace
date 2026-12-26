@@ -50,6 +50,14 @@ describe('initWhatsappFloat', () => {
     expect(root().hasAttribute('data-past-hero')).toBe(false);
   });
 
+  it('follows the latest entry when a busy device delivers several at once', () => {
+    start();
+    observers[0].emit([{ isIntersecting: true, boundingClientRect: { bottom: 600 } }, { isIntersecting: false, boundingClientRect: { bottom: -10 } }]);
+    expect(root().hasAttribute('data-past-hero')).toBe(true);
+    observers[1].emit([{ isIntersecting: false }, { isIntersecting: true }]);
+    expect(root().hasAttribute('data-footer-visible')).toBe(true);
+  });
+
   it('hides when the footer is visible and while the menu is open', () => {
     const handle = start();
     observers[1].emit([{ isIntersecting: true }]);

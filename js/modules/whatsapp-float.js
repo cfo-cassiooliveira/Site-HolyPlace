@@ -19,7 +19,9 @@ export function initWhatsappFloat(floatLink) {
   if (!hero || !win || !('IntersectionObserver' in win)) {
     root.setAttribute('data-past-hero', '');
   } else {
-    const heroObserver = new win.IntersectionObserver(([entry]) => {
+    const heroObserver = new win.IntersectionObserver((entries) => {
+      // Aparelho ocupado entrega vários avisos juntos: só o último vale.
+      const entry = entries.at(-1);
       // "Passou do hero" = saiu pelo topo; antes de chegar (abaixo da tela) não conta.
       const passed = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
       root.toggleAttribute('data-past-hero', passed);
@@ -30,8 +32,8 @@ export function initWhatsappFloat(floatLink) {
 
   const footer = doc.querySelector('.site-footer');
   if (footer && win && 'IntersectionObserver' in win) {
-    const footerObserver = new win.IntersectionObserver(([entry]) => {
-      root.toggleAttribute('data-footer-visible', entry.isIntersecting);
+    const footerObserver = new win.IntersectionObserver((entries) => {
+      root.toggleAttribute('data-footer-visible', entries.at(-1).isIntersecting);
     });
     footerObserver.observe(footer);
     observers.push(footerObserver);
