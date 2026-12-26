@@ -219,6 +219,17 @@
   transition-delay: 0s;
 }
 
+/* Celular estreito: só "Avise-me" cabe com folga. O resto sai da tela, mas o leitor de tela continua lendo. */
+@media (width < 360px) {
+  .dock__cta-detail {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 @media (width >= 992px) {
   .dock {
     display: none;

@@ -88,3 +88,16 @@ test.describe('prototype home: gaps', () => {
     expect(hidden).toEqual([]);
   });
 });
+
+test('dock CTA text fits inside the button on narrow phones', async ({ page }) => {
+  test.skip(page.viewportSize().width >= 768, 'dock é do celular');
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  const cta = page.locator('.dock__cta');
+  for (const width of [320, 359, 360]) {
+    await page.setViewportSize({ width, height: 700 });
+    await expect(cta).toHaveAccessibleName(/^Avise-me pelo Instagram/);
+    // Sobra do texto que não cabe: precisa ser zero, com a animação de entrada já terminada.
+    await expect.poll(() => cta.evaluate((node) => node.scrollWidth - node.clientWidth), { message: `${width}px` }).toBeLessThanOrEqual(0);
+  }
+});
