@@ -8,7 +8,7 @@
 //   alt             → texto alternativo (padrão vazio = decorativa)
 //   class           → classes do <img>
 //   priority="high" → fetchpriority="high", sem lazy (só para a imagem do LCP)
-//   pending         → código PC-xx do selo discreto (padrão PC-24: fotos sem autorização de uso de imagem)
+//   pending         → código PC-xx do selo discreto, para foto que ainda espera aprovação (padrão: sem selo)
 // Sem o manifest (pasta images/photos é ignorada pelo git), o miolo existente é mantido como está.
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -17,7 +17,6 @@ import { join } from 'node:path';
 const MARKER = /<!-- picture:([a-z0-9-]+)\/([a-z0-9-]+)((?: [a-z]+="[^"]*")*) -->[\s\S]*?<!-- \/picture -->/g;
 const ATTRIBUTE = / ([a-z]+)="([^"]*)"/g;
 const FORMATS = [['avif', 'image/avif'], ['webp', 'image/webp'], ['jpg', 'image/jpeg']];
-export const DEFAULT_PENDING = 'PC-24';
 
 const escapeAttr = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -28,7 +27,7 @@ const escapeAttr = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '
  *   `base` é o prefixo relativo da página até a raiz ("" ou "../").
  */
 export function buildPicture(image, options = {}) {
-  const { base = '', sizes = '100vw', alt = '', priority, pending = DEFAULT_PENDING } = options;
+  const { base = '', sizes = '100vw', alt = '', priority, pending } = options;
   const dir = `${base}images/photos/${image.category}/${image.slug}`;
   const variants = [...image.variants].sort((a, b) => a.width - b.width);
   // O src de reserva (e as dimensões do <img>) vem da variante mais próxima de 1080 px.
@@ -37,8 +36,9 @@ export function buildPicture(image, options = {}) {
     .filter(([ext]) => image.formats.includes(ext) && ext !== 'jpg')
     .map(([ext, type]) => `<source type="${type}" srcset="${variants.map((v) => `${dir}-${v.width}.${ext} ${v.width}w`).join(', ')}" sizes="${escapeAttr(sizes)}">`);
   const loading = priority === 'high' ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  const classes = ['pending-quiet', options.class].filter(Boolean).join(' ');
-  const img = `<img class="${escapeAttr(classes)}" data-pending="${escapeAttr(pending)}" src="${dir}-${fallback.width}.jpg" srcset="${variants.map((v) => `${dir}-${v.width}.jpg ${v.width}w`).join(', ')}" sizes="${escapeAttr(sizes)}" alt="${escapeAttr(alt)}" width="${fallback.width}" height="${fallback.height}" ${loading}>`;
+  const classes = [pending && 'pending-quiet', options.class].filter(Boolean).join(' ');
+  const attributes = [classes && `class="${escapeAttr(classes)}"`, pending && `data-pending="${escapeAttr(pending)}"`].filter(Boolean).map((item) => `${item} `).join('');
+  const img = `<img ${attributes}src="${dir}-${fallback.width}.jpg" srcset="${variants.map((v) => `${dir}-${v.width}.jpg ${v.width}w`).join(', ')}" sizes="${escapeAttr(sizes)}" alt="${escapeAttr(alt)}" width="${fallback.width}" height="${fallback.height}" ${loading}>`;
   return `<picture>\n${[...sources, img].map((line) => `  ${line}`).join('\n')}\n</picture>`;
 }
 

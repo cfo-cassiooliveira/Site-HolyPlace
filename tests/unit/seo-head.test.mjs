@@ -26,7 +26,7 @@ describe.each(pages)('head and structure of %s', (path, doc) => {
   });
 
   it('has Open Graph with an absolute image and relative icons', () => {
-    expect(meta(doc, 'meta[property="og:image"]')).toMatch(/^https:\/\/holyplace\.com\.br\/images\/(photos\/)?og\/og-.+-v2\.jpg$/);
+    expect(meta(doc, 'meta[property="og:image"]')).toMatch(/^https:\/\/holyplace\.com\.br\/images\/(photos\/)?og\/og-.+-v3\.jpg$/);
     expect(meta(doc, 'meta[property="og:url"]')).toBe(doc.querySelector('link[rel="canonical"]').href);
     expect(doc.querySelector('link[rel="icon"][href="data:,"]')).toBeNull();
     expect(doc.querySelector('link[rel="manifest"]')).not.toBeNull();

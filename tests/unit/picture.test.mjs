@@ -19,10 +19,10 @@ describe('buildPicture', () => {
     expect(html).toContain('width="1080" height="720"');
   });
 
-  it('marks photos as provisional with the quiet seal and lazy-loads by default', () => {
+  it('has no pending seal and lazy-loads by default', () => {
     const html = buildPicture(image);
-    expect(html).toContain('class="pending-quiet"');
-    expect(html).toContain('data-pending="PC-24"');
+    expect(html).not.toMatch(/pending|class=/);
+    expect(html).toContain('<img src=');
     expect(html).toContain('loading="lazy" decoding="async"');
     expect(html).not.toContain('fetchpriority');
   });

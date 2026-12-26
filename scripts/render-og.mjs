@@ -11,13 +11,13 @@ export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 /** Meta de peso do JPG (plan.md §8); o teste de prévia falha só acima de 300 KB. */
 export const OG_TARGET_BYTES = 200 * 1024;
-export const DEFAULT_VERSION = 2;
+export const DEFAULT_VERSION = 3;
 export const DEFAULT_PHOTO = 'images/photos/hero/hero-009-1920.jpg';
 const JPEG_QUALITIES = [88, 84, 80, 76, 70, 64, 58, 50];
 
 /** Textos de cada arte; editar aqui e rodar o script atualiza a imagem (não esqueça de subir `--version`). */
 export const OG_VARIANTS = {
-  default: { title: 'Holy Place', line: 'Um lugar para se encontrar!' },
+  default: { title: 'Holy Place', line: 'Um Santo lugar!' },
   'event-soon': { title: '6º Holy Place', line: '2027 · em breve' },
   missions: { title: 'Missões', line: 'Leve o Holy Place à sua paróquia' },
   support: { title: 'Apoie', line: 'Ajude o Holy Place a ir mais longe' },

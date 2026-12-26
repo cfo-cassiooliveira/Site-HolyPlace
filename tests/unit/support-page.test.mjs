@@ -57,10 +57,10 @@ describe('support page content', () => {
     expect(html).not.toMatch(/\sstyle="/);
   });
 
-  it('only shows confirmed numbers and marks every photo as pending authorization', () => {
+  it('only shows confirmed numbers and has no photo pending authorization (PC-24)', () => {
     const counts = [...main.querySelectorAll('[data-count]')].map((el) => el.dataset.count);
     expect(counts).toEqual(['5', '9', '10']);
-    for (const img of main.querySelectorAll('picture img')) expect(img.dataset.pending).toBe('PC-24');
+    for (const img of main.querySelectorAll('picture img')) expect(img.dataset.pending).toBeUndefined();
   });
 
   it('gives every photo with content an alt text and the decorative ones an empty alt', () => {

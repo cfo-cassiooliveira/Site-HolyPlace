@@ -20,7 +20,7 @@ describe.skipIf(!integrated)('prévia de compartilhamento de todas as páginas',
 
 describe('artes versionadas', () => {
   it('existem as artes padrão e do evento sem foto', async () => {
-    for (const name of ['og-default-v2.jpg', 'og-event-soon-v2.jpg']) {
+    for (const name of ['og-default-v3.jpg', 'og-event-soon-v3.jpg']) {
       const html = `<meta property="og:image" content="https://exemplo.invalid/images/og/${name}">`;
       const problems = await validatePreview(html, { root: ROOT });
       expect(problems.filter((p) => p.startsWith('og:image'))).toEqual([]);

@@ -34,7 +34,7 @@ describe('about page: content decisions', () => {
 
   it('marks pending content with the right codes', () => {
     const codes = new Set([...doc.querySelectorAll('[data-pending]')].map((node) => node.dataset.pending));
-    ['PC-07', 'PC-14', 'PC-19', 'PC-20', 'PC-22', 'PC-24'].forEach((code) => expect(codes.has(code)).toBe(true));
+    ['PC-07', 'PC-14', 'PC-19', 'PC-20', 'PC-22'].forEach((code) => expect(codes.has(code)).toBe(true));
   });
 });
 

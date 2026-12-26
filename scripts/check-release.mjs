@@ -9,7 +9,6 @@ const CHECKS = [
   { name: 'pending content (data-pending)', pattern: /\bdata-pending\b/ },
   { name: 'reserved .invalid host', pattern: /https?:\/\/[^\s"'<>/]+\.invalid\b/i },
   { name: 'noindex (prototype preview not indexable)', pattern: /<meta\b(?=[^>]*\bname\s*=\s*["']robots["'])[^>]*\bnoindex\b/i },
-  { name: 'unauthorized photo (images/photos, PC-24)', pattern: /images\/photos\//i },
   { name: 'draft marker (TODO, FIXME, lorem ipsum)', pattern: /\b(?:TODO|FIXME)\b|lorem ipsum/i },
 ];
 

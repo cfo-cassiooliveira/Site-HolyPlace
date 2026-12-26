@@ -15,8 +15,6 @@ const pages = paths.map((path) => {
   // runScripts desligado: é o que um robô sem JavaScript enxerga.
   return [path, new JSDOM(html).window.document];
 });
-// Sem autorização de imagem (PC-24) a pasta de fotos não é versionada; num clone limpo ela não existe.
-const hasPhotos = existsSync(join(root, 'images/photos'));
 const edition = existsSync(join(root, 'data/edition.json')) ? JSON.parse(read('data/edition.json')) : {};
 
 const jsonLdOf = (doc) => [...doc.querySelectorAll('script[type="application/ld+json"]')]
@@ -133,8 +131,6 @@ describe.each(pages)('links and images of %s', (path, doc) => {
       const refs = source.split(',').map((item) => item.trim().split(/\s+/)[0]);
       for (const ref of refs) {
         if (/^(https?:|data:)/.test(ref)) continue;
-        // Fotos sem autorização (PC-24) ficam fora do git; o check:release barra qualquer referência a elas.
-        if (!hasPhotos && /(^|\/)images\/photos\//.test(ref)) continue;
         const file = join(root, dirname(path), decodeURIComponent(ref));
         expect(existsSync(file), `${path}: imagem ausente ${ref}`).toBe(true);
       }

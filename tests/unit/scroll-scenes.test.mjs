@@ -27,7 +27,7 @@ describe('calling scene (home)', () => {
   const scene = new JSDOM(read('index.html')).window.document.querySelector('#chamado');
 
   it('has the whole sentence in the HTML, readable as one heading', () => {
-    expect(scene.querySelector('h2').textContent).toBe('Ele deixa as 99 e vem buscar você.');
+    expect(scene.querySelector('h2').textContent).toBe('Ele deixa as 99 por amor a você!');
     expect(scene.getAttribute('aria-labelledby')).toBe(scene.querySelector('h2').id);
     expect(scene.querySelector('.calling__source').textContent).toContain('Lucas 15,4');
   });

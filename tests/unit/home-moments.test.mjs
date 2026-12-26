@@ -31,3 +31,8 @@ it('shows the approved photo captions', () => {
   expect(captions).toContain('Acústico ao vivo');
   expect(captions.join(' ')).not.toMatch(/roda de oração/i);
 });
+
+it('shows the approved hero subtitle', () => {
+  const { document } = new JSDOM(readFileSync(join(root, 'index.html'), 'utf8')).window;
+  expect(document.querySelector('.hero__subtitle').textContent).toBe('Um Santo lugar!');
+});

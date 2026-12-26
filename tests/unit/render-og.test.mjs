@@ -87,7 +87,7 @@ describe('modelo e imagem', () => {
 
 describe('argumentos', () => {
   it('usa padrões e aceita todas as opções', () => {
-    expect(parseArgs([])).toMatchObject({ only: 'all', version: 2, photo: null });
+    expect(parseArgs([])).toMatchObject({ only: 'all', version: 3, photo: null });
     expect(parseArgs(['--only', 'og', '--version', '3', '--photo', 'f.jpg', '--root', 'x'])).toEqual({ only: 'og', version: 3, photo: 'f.jpg', root: 'x' });
   });
 

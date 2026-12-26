@@ -206,30 +206,16 @@ describe('check:release CLI', () => {
   });
 });
 
-describe('checkRelease - unauthorized photos', () => {
-  const blocked = 'unauthorized photo (images/photos, PC-24)';
-
-  it.each([
-    ['src', '<img src="images/photos/home/a.jpg" alt="">'],
-    ['srcset', '<img srcset="images/photos/home/a.avif 640w, images/photos/home/b.avif 1280w" alt="">'],
-    ['og:image', '<meta property="og:image" content="https://exemplo.org/images/photos/og/og-home.jpg">'],
-  ])('blocks a reference to images/photos in %s even when the file exists', (_name, html) => {
-    write('index.html', html);
+describe('checkRelease - photos', () => {
+  it('accepts the event photos, authorized for publication (PC-24)', () => {
+    write('index.html', '<img src="images/photos/home/a.jpg" alt="">');
     write('images/photos/home/a.jpg', 'jpg');
-    write('images/photos/home/a.avif', 'x');
-    write('images/photos/home/b.avif', 'x');
-    expect(checkRelease(root)).toContain(`index.html: ${blocked}`);
-  });
-
-  it('blocks a reference to images/photos in site.json', () => {
-    write('index.html', '<p>ok</p>');
-    write('data/site.json', '{"ogImage":"images/photos/og/og-home.jpg"}');
-    expect(checkRelease(root)).toEqual([`data/site.json: ${blocked}`]);
-  });
-
-  it('accepts images from other folders', () => {
-    write('index.html', '<img src="images/og/home.jpg" alt="">');
-    write('images/og/home.jpg', 'jpg');
     expect(checkRelease(root)).toEqual([]);
+  });
+
+  it('still blocks a photo marked as pending', () => {
+    write('index.html', '<img data-pending="PC-19" src="images/photos/home/a.jpg" alt="">');
+    write('images/photos/home/a.jpg', 'jpg');
+    expect(checkRelease(root)).toEqual(['index.html: pending content (data-pending)']);
   });
 });

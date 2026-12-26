@@ -396,7 +396,7 @@ Navegação fixa que se compacta ao rolar; menu mobile operável com uma mão (p
 | Elemento | Texto |
 |---|---|
 | Título do hero | "Vem pro Holy Place" (script) |
-| Subtítulo | "Um lugar para se encontrar!" |
+| Subtítulo | "Um Santo lugar!" (trocado pelo responsável em 26/12/2026) |
 | CTA (inscrição aberta) | "Quero participar" |
 | CTA (sem data/inscrição) | "Seguir no Instagram para saber primeiro" · "Avise-me pelo Instagram" |
 | Selo sem data | "6º Holy Place: em breve" |
@@ -680,6 +680,6 @@ trocar fotos de edições):
 | PC-21 | ~~Confirmar São José como patrono~~ **Resolvido em 22/12/2026: citar São José como padroeiro** |
 | PC-22 | Data e local da 6ª edição (**2027**): o Cassio vai informar; confirmar também a regra "sempre em novembro, na Solenidade de Cristo Rei" antes de publicá-la |
 | PC-23 | ~~Citar a Yamaha como parceira~~ **Resolvido em 22/12/2026: não citar a Yamaha** |
-| PC-24 | **Missionários: resolvido em 22/12/2026, não aparecem no site.** Banda: nome/foto de integrante só com autorização de cada um |
+| PC-24 | **Resolvido**: uso das fotos autorizado (informado pelo responsável em 26/12/2026). Missionários não aparecem no site (22/12/2026); nome de integrante da banda continua só com autorização de cada um |
 
 Perguntas que mudam o resultado: `plan.md` §11.
