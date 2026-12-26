@@ -1,0 +1,117 @@
+/*
+ * Arte de prévia 1200×630. Só tokens (sem hex). A área segura é a coluna central de 630 px:
+ * apps que recortam em quadrado mostram tudo que importa; as bordas são só ambiente.
+ */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans-latin-var.woff2") format("woff2");
+  font-weight: 200 800;
+}
+
+@font-face {
+  font-family: "Kaushan Script";
+  src: url("../fonts/kaushan-script-latin-400.woff2") format("woff2");
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.og {
+  position: relative;
+  inline-size: 1200px;
+  block-size: 630px;
+  overflow: hidden;
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  background: var(--color-navy-900);
+}
+
+.og__bg,
+.og__veil,
+.og__halo,
+.og__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.og__bg {
+  background:
+    radial-gradient(60% 90% at 50% 105%, color-mix(in srgb, var(--color-orange-500) 38%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--color-navy-700), var(--color-navy-900) 70%);
+}
+
+.og__photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Sobre a foto, o véu azul garante o contraste do texto; sem foto ele só reforça o fundo. */
+.og__veil {
+  background: color-mix(in srgb, var(--color-navy-900) 0%, transparent);
+}
+
+.og--photo .og__veil {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-navy-900) 72%, transparent), color-mix(in srgb, var(--color-navy-900) 90%, transparent));
+}
+
+/* Anéis concêntricos ecoam a auréola do símbolo; as bordas continuam fora da área segura. */
+.og__halo {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 318px, color-mix(in srgb, var(--color-orange-400) 55%, transparent) 318px 320px, transparent 320px 438px, color-mix(in srgb, var(--color-white) 16%, transparent) 438px 439px, transparent 439px 568px, color-mix(in srgb, var(--color-white) 10%, transparent) 568px 569px, transparent 569px);
+}
+
+.og__safe {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 285px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.og__mark {
+  block-size: 236px;
+  margin-block-end: 14px;
+}
+
+.og__tagline {
+  font-size: 26px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.og__title {
+  margin-block: 4px 18px;
+  color: var(--color-accent-on-dark);
+  font-family: var(--font-script);
+  font-size: 118px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.og__line {
+  font-size: 30px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  color: var(--color-white);
+}
+
+/* Evento: chamada "2027 · em breve" em pílula laranja com texto azul-marinho (contraste AA). */
+.og[data-variant="event-soon"] .og__line {
+  padding: 10px 30px;
+  border-radius: 999px;
+  background: var(--color-orange-500);
+  color: var(--color-navy-900);
+  font-size: 32px;
+}
+
+.og[data-variant="event-soon"] .og__title {
+  font-size: 104px;
+}

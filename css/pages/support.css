@@ -1,0 +1,879 @@
+/*
+ * Apoie a missão: impacto, jeitos de contribuir, oferta por PIX, voluntariado, transparência e convite às paróquias.
+ * Só tokens; o movimento de entrada vem de css/components/motion.css. O retorno do botão "Copiar chave PIX"
+ * (estado em data-state, definido por js/modules/pix-copy.js) é transição CSS: sem JS a chave fica como texto
+ * selecionável e, com movimento reduzido, a troca de estado acontece sem animar.
+ */
+
+/* ---------- Cabeçalhos de seção ---------- */
+.support-head {
+  display: grid;
+  gap: var(--space-6);
+  margin-block-end: var(--space-7);
+}
+
+.support-head__title {
+  margin-block-end: var(--space-3);
+  color: var(--color-navy-800);
+  font-size: var(--text-script-md);
+}
+
+.support-head .lead {
+  margin-block-end: 0;
+}
+
+/* ---------- Números (só os confirmados) ---------- */
+.counters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counters__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.counters__value {
+  color: var(--color-accent-text);
+  font-size: var(--text-3xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}
+
+.counters__label {
+  color: var(--color-navy-700);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Impacto (mosaico) ---------- */
+.impact__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.impact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-block-size: 20rem;
+  padding: var(--space-6);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+  color: var(--color-navy-900);
+}
+
+.impact-card p {
+  margin: 0;
+}
+
+.impact-card__title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+/* Cartões com foto: o véu garante o contraste do texto branco e fecha um pouco ao passar o mouse. */
+.impact-card--photo {
+  padding: 0;
+  background: var(--color-navy-700);
+  color: var(--color-white);
+}
+
+.impact-card--photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--color-navy-900) 92%, transparent) 0%, color-mix(in srgb, var(--color-navy-900) 55%, transparent) 55%, transparent 100%);
+  transition: opacity var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.impact-card__photo {
+  z-index: -2;
+}
+
+.impact-card__photo img {
+  transition: transform 900ms var(--motion-reveal-ease);
+}
+
+.impact-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+}
+
+.impact-card--photo .impact-card__title {
+  color: var(--color-white);
+}
+
+.impact-card--photo p {
+  color: var(--color-sky-100);
+}
+
+.impact-card--flood {
+  background: var(--gradient-brand);
+  color: var(--color-white);
+}
+
+.impact-card--flood .impact-card__title {
+  color: var(--color-white);
+  font-family: var(--font-script);
+  font-size: var(--text-script-md);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.1;
+}
+
+.impact-card__big {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-block-end: auto;
+  line-height: 1;
+}
+
+.impact-card__number {
+  color: var(--color-yellow-400);
+  font-size: var(--text-4xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-tight);
+}
+
+.impact-card__unit {
+  color: var(--color-white);
+  font-size: var(--text-script-md);
+}
+
+.impact-card--kids {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-sky-200);
+}
+
+.impact-card__icon {
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  margin-block-end: auto;
+  padding: 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+@media (width >= 768px) {
+  .counters {
+    gap: var(--space-4);
+  }
+
+  .impact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .impact-card {
+    min-block-size: 24rem;
+  }
+}
+
+@media (width >= 992px) {
+  .support-head:not(.support-head--single) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: var(--space-8);
+  }
+
+  .impact__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .impact-card--event,
+  .impact-card--streets {
+    grid-column: span 7;
+  }
+
+  .impact-card--flood,
+  .impact-card--kids {
+    grid-column: span 5;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .impact-card:hover .impact-card__photo img {
+    transform: scale(1.08);
+  }
+
+  .impact-card--photo:hover::before {
+    opacity: 0.85;
+  }
+
+  .impact-card__icon {
+    transition: transform var(--motion-duration-slow) var(--motion-ease-emphasized);
+  }
+
+  .impact-card--kids:hover .impact-card__icon {
+    transform: rotate(-12deg) scale(1.12);
+  }
+}
+
+/* ---------- Jeitos de contribuir ---------- */
+.ways {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.way p {
+  margin: 0;
+  color: var(--color-navy-700);
+}
+
+.way__title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+/* Topo de cada cartão: foto (bazar) ou painel com ícone grande, sempre na mesma proporção. */
+.way__visual,
+.way__photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.way__visual {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 18% 120%, color-mix(in srgb, var(--color-white) 22%, transparent) 0 28%, transparent 29%),
+    radial-gradient(circle at 92% -10%, color-mix(in srgb, var(--color-white) 16%, transparent) 0 24%, transparent 25%),
+    var(--color-navy-800);
+  color: var(--color-yellow-400);
+}
+
+.way--pix {
+  border-color: var(--color-orange-300);
+  background: var(--color-orange-50);
+}
+
+.way--pix .way__visual {
+  background:
+    radial-gradient(circle at 18% 120%, color-mix(in srgb, var(--color-white) 30%, transparent) 0 28%, transparent 29%),
+    radial-gradient(circle at 92% -10%, color-mix(in srgb, var(--color-white) 22%, transparent) 0 24%, transparent 25%),
+    var(--color-accent);
+  color: var(--color-navy-900);
+}
+
+.way__icon {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
+.way__photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.way__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.way__action {
+  align-self: flex-start;
+  margin-block-start: auto;
+}
+
+/* Tablet: cartão em linha (imagem à esquerda), para o topo não virar um bloco enorme. */
+@media (576px <= width < 992px) {
+  .way {
+    flex-direction: row;
+  }
+
+  .way__visual,
+  .way__photo {
+    flex: 0 0 38%;
+    aspect-ratio: auto;
+    min-block-size: 13rem;
+  }
+
+  .way__photo picture {
+    display: block;
+    block-size: 100%;
+  }
+}
+
+@media (width >= 992px) {
+  .ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .way__icon {
+    transition: transform var(--motion-duration-slow) var(--motion-ease-emphasized);
+  }
+
+  .way:hover .way__icon {
+    transform: scale(1.14) rotate(-6deg);
+  }
+}
+
+/* ---------- Doce caseiro ---------- */
+.sweets {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.sweets__title {
+  color: var(--color-navy-800);
+  font-size: var(--text-script-lg);
+}
+
+.sweets__text {
+  max-inline-size: 38rem;
+}
+
+.sweets__copy > :last-child {
+  margin-block-end: 0;
+}
+
+.sweets__card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.sweets__card p {
+  margin: 0;
+}
+
+.sweets__number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  line-height: 1;
+}
+
+.sweets__value {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-black);
+}
+
+.sweets__unit {
+  font-size: var(--text-script-md);
+}
+
+@media (width >= 992px) {
+  .sweets {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+}
+
+/* ---------- Oferta por PIX ---------- */
+.pix {
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-navy-900);
+}
+
+.pix__photo {
+  z-index: -2;
+}
+
+.pix__veil {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-navy-900) 80%, transparent), color-mix(in srgb, var(--color-navy-900) 62%, transparent)),
+    radial-gradient(ellipse 60% 70% at 100% 100%, color-mix(in srgb, var(--color-orange-500) 36%, transparent), transparent 70%);
+}
+
+@media (width >= 992px) {
+  .pix__veil {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-navy-900) 90%, transparent) 0%, color-mix(in srgb, var(--color-navy-900) 66%, transparent) 50%, color-mix(in srgb, var(--color-navy-900) 30%, transparent) 100%),
+      radial-gradient(ellipse 60% 70% at 100% 100%, color-mix(in srgb, var(--color-orange-500) 36%, transparent), transparent 70%);
+  }
+}
+
+.pix__inner {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.pix__title {
+  color: var(--color-white);
+  font-size: var(--text-script-lg);
+}
+
+.pix__steps {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 30rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: pix-step;
+  list-style: none;
+}
+
+.pix__steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  counter-increment: pix-step;
+  color: var(--color-sky-100);
+}
+
+.pix__steps li::before {
+  content: counter(pix-step);
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-black);
+}
+
+.pix-card {
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 0 transparent, var(--shadow-lg);
+  color: var(--color-navy-900);
+  transition: box-shadow var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.pix-card[data-state="copied"] {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-success) 55%, transparent), var(--shadow-lg);
+}
+
+.pix-card__top,
+.pix-card__bottom {
+  padding: var(--space-6);
+}
+
+.pix-card__top {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pix-card__label {
+  margin: 0;
+  color: var(--color-navy-700);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* A chave é texto de verdade: um toque seleciona tudo, e quebra em qualquer ponto nas telas estreitas. */
+.pix-card__key {
+  margin: 0;
+  color: var(--color-navy-900);
+
+  /* O CNPJ não pode quebrar no hífen; em telas estreitas a fonte encolhe para caber em uma linha. */
+  font-size: min(var(--text-xl), 5.6vw);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  white-space: nowrap;
+  user-select: all;
+}
+
+.pix-card__payee {
+  margin: var(--space-2) 0 0;
+  color: var(--color-navy-700);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+/* Picote do "ingresso": separa a chave da ação. */
+.pix-card__tear {
+  margin-inline: var(--space-6);
+  border-block-start: 2px dashed var(--color-navy-200);
+}
+
+.pix-card__bottom {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pix-card__bottom [data-pix-fallback]:empty {
+  display: none;
+}
+
+.pix-card__action {
+  position: relative;
+}
+
+.pix-card__status {
+  min-block-size: 1.5em;
+  margin: 0;
+  color: var(--color-navy-700);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.pix-card[data-state="copied"] .pix-card__status {
+  color: var(--color-success);
+}
+
+.pix-card__note {
+  margin: var(--space-2) 0 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-navy-100);
+  color: var(--color-navy-700);
+  font-size: var(--text-sm);
+}
+
+.pix-card__note a {
+  color: var(--color-link);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Campo de cópia manual (js/modules/share.js): aparece só quando o navegador nega a área de transferência. */
+.pix-card .copy-fallback {
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  border: 2px solid var(--color-navy-500);
+  border-radius: var(--radius-md);
+  background: var(--color-sky-50);
+  color: var(--color-navy-900);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.pix-copy {
+  position: relative;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard), background-color var(--motion-duration-base) var(--motion-ease-standard), box-shadow var(--motion-duration-base) var(--motion-ease-standard), color var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.pix-copy__icons,
+.pix-copy__labels {
+  display: inline-grid;
+}
+
+.pix-copy__icon,
+.pix-copy__label {
+  grid-area: 1 / 1;
+  transition: opacity var(--motion-duration-base) var(--motion-ease-standard), transform var(--motion-duration-slow) var(--motion-ease-emphasized);
+}
+
+.pix-copy__icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.pix-copy__icon--check,
+.pix-copy__label--done {
+  opacity: 0;
+  transform: translate3d(0, 0.7em, 0);
+}
+
+.pix-copy__icon--check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 420ms var(--motion-ease-standard) 140ms;
+}
+
+/* Sucesso: o botão fica verde, o ícone troca e o "check" se desenha. */
+.pix-card[data-state="copied"] .pix-copy {
+  background: var(--color-success);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-success) 42%, transparent);
+  color: var(--color-white);
+}
+
+.pix-card[data-state="copied"] .pix-copy__icon--copy,
+.pix-card[data-state="copied"] .pix-copy__label--idle {
+  opacity: 0;
+  transform: translate3d(0, -0.7em, 0);
+}
+
+.pix-card[data-state="copied"] .pix-copy__icon--check,
+.pix-card[data-state="copied"] .pix-copy__label--done {
+  opacity: 1;
+  transform: none;
+}
+
+.pix-card[data-state="copied"] .pix-copy__icon--check path {
+  stroke-dashoffset: 0;
+}
+
+/* Faíscas que saem do botão no instante da cópia (só com movimento permitido). */
+.pix-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pix-burst i {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  margin: -0.275rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange-500);
+  opacity: 0;
+}
+
+.pix-burst i:nth-child(1) { --spark-angle: 0deg; }
+.pix-burst i:nth-child(2) { --spark-angle: 45deg; background: var(--color-navy-500); }
+.pix-burst i:nth-child(3) { --spark-angle: 90deg; background: var(--color-yellow-500); }
+.pix-burst i:nth-child(4) { --spark-angle: 135deg; background: var(--color-success); }
+.pix-burst i:nth-child(5) { --spark-angle: 180deg; }
+.pix-burst i:nth-child(6) { --spark-angle: 225deg; background: var(--color-navy-500); }
+.pix-burst i:nth-child(7) { --spark-angle: 270deg; background: var(--color-yellow-500); }
+.pix-burst i:nth-child(8) { --spark-angle: 315deg; background: var(--color-success); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pix-card[data-state="copied"] .pix-copy {
+    animation: pix-pop 520ms var(--motion-ease-emphasized);
+  }
+
+  .pix-card[data-state="copied"] .pix-burst i {
+    animation: pix-spark 760ms var(--motion-ease-standard) both;
+  }
+}
+
+@keyframes pix-pop {
+  0% {
+    transform: scale(0.96);
+  }
+
+  55% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pix-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--spark-angle)) translate3d(0, -1.5rem, 0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--spark-angle)) translate3d(0, -4.25rem, 0) scale(0.2);
+  }
+}
+
+@media (width >= 992px) {
+  .pix__inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .pix-card {
+    justify-self: end;
+  }
+}
+
+/* ---------- Voluntários e oração ---------- */
+.volunteers__inner {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.volunteers__figure {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  margin: 0;
+  justify-self: center;
+}
+
+/* Janela de igreja: o arco é a assinatura visual do site. */
+.volunteers__arch {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-lg) var(--radius-lg);
+  background: var(--color-navy-700);
+  box-shadow: var(--shadow-lg);
+}
+
+.volunteers__badge {
+  position: absolute;
+  inset-block-end: var(--space-5);
+  inset-inline-end: calc(-1 * var(--space-3));
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-script-md);
+  line-height: 1;
+  transform: rotate(5deg);
+}
+
+.volunteers__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.volunteers__copy > * {
+  margin: 0;
+}
+
+.volunteers__title {
+  color: var(--color-navy-800);
+  font-size: var(--text-script-lg);
+}
+
+.volunteers__pending {
+  max-inline-size: 38rem;
+  color: var(--color-navy-700);
+}
+
+.volunteers__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pray {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-soft);
+}
+
+.pray p {
+  max-inline-size: 38rem;
+  margin: 0;
+  color: var(--color-navy-800);
+}
+
+.pray__title {
+  margin: 0;
+  color: var(--color-navy-800);
+  font-size: var(--text-script-md);
+}
+
+@media (width >= 992px) {
+  .volunteers__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+}
+
+/* ---------- Transparência ---------- */
+.transparency__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.transparency__icon {
+  flex: none;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  padding: 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy-800);
+  color: var(--color-white);
+}
+
+.transparency__title {
+  margin-block-end: var(--space-2);
+  font-size: var(--text-2xl);
+}
+
+.transparency__text {
+  max-inline-size: var(--text-max);
+  margin: 0;
+  color: var(--color-navy-800);
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+}
+
+/* ---------- Convite às paróquias ---------- */
+.parish {
+  isolation: isolate;
+  background: var(--color-navy-900);
+}
+
+.parish__photo {
+  z-index: -2;
+}
+
+.parish__inner {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.parish__card {
+  inline-size: 100%;
+  max-inline-size: 38rem;
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.parish__title {
+  margin-block-end: var(--space-4);
+  font-size: var(--text-script-lg);
+  line-height: 1.1;
+}
+
+.parish__card .lead {
+  margin-block-end: var(--space-5);
+}
+
+@media (width >= 768px) {
+  .parish__card {
+    padding: var(--space-8) var(--space-7);
+  }
+}

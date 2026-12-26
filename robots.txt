@@ -1,0 +1,28 @@
+# robots.txt do site Holy Place (política em docs/specs/001-site-institucional/plan.md, seção SEO e GEO).
+# Nomes de user-agent conferidos em 22/12/2026 nas docs oficiais da OpenAI (developers.openai.com/api/docs/bots),
+# da Anthropic (support.claude.com, artigo sobre rastreadores) e da Perplexity (docs.perplexity.ai).
+
+# Regra geral: libera Googlebot, Bingbot, facebookexternalhit e o robô de prévia do WhatsApp.
+User-agent: *
+Allow: /
+
+# Busca e citação por IA: liberados de forma explícita para o site poder ser citado nas respostas.
+# ChatGPT-User, Claude-User e Perplexity-User agem a pedido de uma pessoa e podem não seguir o robots.txt.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Treinamento de modelos de IA: decisão P8 do plan.md (seção 11) ainda sem resposta do usuário.
+# Até a decisão vale a recomendação do plano: liberar (conteúdo público, objetivo de alcance, reversível).
+# Para bloquear depois, troque "Allow: /" por "Disallow: /" neste grupo.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://holyplace.com.br/sitemap.xml

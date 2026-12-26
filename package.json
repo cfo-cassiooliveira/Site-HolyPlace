@@ -1,0 +1,39 @@
+{
+  "name": "site-holyplace",
+  "private": true,
+  "description": "Site estático da Missão Católica Holy Place (HTML/CSS/JS sem framework). Dependências só de desenvolvimento.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "lint:html": "html-validate \"*.html\" \"*/index.html\"",
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "lint:js": "eslint .",
+    "test": "npm run lint:html && npm run lint:css && npm run lint:js && vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test --project=android-chromium --project=iphone-webkit --project=ipad-webkit --project=desktop-chromium --project=no-js",
+    "test:visual": "playwright test --project=\"matrix-*\"",
+    "sync": "node scripts/sync-shared.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "og:render": "node scripts/render-og.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "lighthouse": "lhci autorun"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "bootstrap": "5.3.9",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "html-validate": "11.30.0",
+    "jsdom": "31.3.0",
+    "sharp": "0.35.6",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
+    "vitest": "5.1.2"
+  }
+}

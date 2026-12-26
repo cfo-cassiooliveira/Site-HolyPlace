@@ -1,0 +1,509 @@
+/*
+ * Sistema de movimento reutilizável (js/modules/reveal.js, parallax.js, marquee.js).
+ *
+ * Regras de ouro:
+ *  - Nada fica escondido sem JS: a classe `js-motion` no <html> só é posta pelo js/motion-boot.js
+ *    (e retirada se o módulo principal não assumir). Sem JS ou com movimento reduzido, tudo aparece.
+ *  - Só transform e opacity animam (exceção: clip-path nos títulos manuscritos); nada pisca; sem mudança de layout (CLS zero).
+ *  - Efeitos de passar o mouse só em @media (hover: hover).
+ */
+
+:root {
+  --motion-reveal-duration: 560ms;
+  --motion-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --parallax-scale: 1.16;
+}
+
+/* ---------- Transição entre páginas (View Transitions entre documentos) ---------- */
+
+/* Onde não há suporte (WebKit antigo) a regra é ignorada e a navegação segue normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: vt-fade-out 220ms var(--motion-ease-exit) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in 380ms var(--motion-reveal-ease) both;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  [data-vt="hero"] {
+    view-transition-name: page-hero;
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Revelação ao rolar ---------- */
+
+/* Direção de entrada: o contêiner escalonado repassa o valor aos filhos por herança. */
+[data-reveal],
+[data-reveal-stagger] {
+  --reveal-from: translate3d(0, 1.75rem, 0);
+}
+
+[data-reveal="up"],
+[data-reveal-stagger="up"] {
+  --reveal-from: translate3d(0, 2.5rem, 0);
+}
+
+[data-reveal="down"],
+[data-reveal-stagger="down"] {
+  --reveal-from: translate3d(0, -2rem, 0);
+}
+
+[data-reveal="left"],
+[data-reveal-stagger="left"] {
+  --reveal-from: translate3d(-3rem, 0, 0);
+}
+
+[data-reveal="right"],
+[data-reveal-stagger="right"] {
+  --reveal-from: translate3d(3rem, 0, 0);
+}
+
+[data-reveal="scale"],
+[data-reveal-stagger="scale"] {
+  --reveal-from: scale(0.92);
+}
+
+[data-reveal="fade"],
+[data-reveal-stagger="fade"] {
+  --reveal-from: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-motion :is([data-reveal], [data-reveal-stagger] > *):not(.is-revealed) {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+
+  html.js-motion .is-revealing {
+    transition: opacity var(--motion-reveal-duration) var(--motion-reveal-ease) var(--reveal-delay, 0ms), transform var(--motion-reveal-duration) var(--motion-reveal-ease) var(--reveal-delay, 0ms);
+  }
+}
+
+/* ---------- Entrada do hero (uma coreografia só, ao abrir a página) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro > * {
+    animation: hero-rise 900ms var(--motion-reveal-ease) both;
+  }
+
+  .hero-intro > :nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .hero-intro > :nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  .hero-intro > :nth-child(4) {
+    animation-delay: 360ms;
+  }
+
+  .hero-intro > :nth-child(5) {
+    animation-delay: 480ms;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+}
+
+/* ---------- Ken Burns (foto do hero): um movimento único de 5 s, sem laço (WCAG 2.2.2 dispensa pausa até 5 s) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .kenburns {
+    animation: kenburns 5s ease-out 1 forwards;
+    transform-origin: 60% 40%;
+    will-change: transform;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+/* ---------- Parallax (o contêiner recorta; o JS ajusta --parallax-y) ---------- */
+.parallax-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-parallax] {
+    transform: translate3d(0, var(--parallax-y, 0), 0) scale(var(--parallax-scale));
+    will-change: transform;
+  }
+}
+
+/* ---------- Letreiro (marquee) ---------- */
+.marquee {
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+.marquee__group {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sem movimento (ou sem JS): um grupo só, parado, quebrando em linhas. */
+.marquee__group[aria-hidden="true"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee.is-running .marquee__track {
+    max-inline-size: none;
+    animation: marquee-run var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee.is-running .marquee__group {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding-inline-end: var(--space-6);
+    white-space: nowrap;
+  }
+
+  .marquee.is-running .marquee__group[aria-hidden="true"] {
+    display: flex;
+  }
+}
+
+@keyframes marquee-run {
+  to {
+    transform: translate3d(var(--marquee-shift, -50%), 0, 0);
+  }
+}
+
+/*
+ * Pausa do letreiro sem botão visível (WCAG 2.2.2): enquanto o mouse está em cima (só com ponteiro real), enquanto há foco
+ * dentro dele e quando a pessoa toca/clica ou aperta Enter/Espaço (classe .is-paused, ver js/modules/marquee.js).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee.is-running:focus-within .marquee__track,
+  .marquee.is-running.is-paused .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .marquee.is-running:hover .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+.marquee[tabindex]:focus-visible {
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+/* ---------- Hover e toque ricos (só com ponteiro de verdade) ---------- */
+.fx-zoom {
+  overflow: hidden;
+}
+
+.fx-zoom img {
+  transition: transform 900ms var(--motion-reveal-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fx-lift {
+    transition: transform var(--motion-duration-base) var(--motion-ease-standard), box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+  }
+
+  .fx-lift:hover {
+    transform: translate3d(0, -0.35rem, 0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .fx-zoom:hover img {
+    transform: scale(1.07);
+  }
+
+  /* Brilho que cruza o botão primário ao passar o mouse. */
+  .button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .button::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-start: -60%;
+    inline-size: 40%;
+    background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--color-white) 45%, transparent), transparent);
+    opacity: 0;
+    transform: skewX(-20deg) translate3d(0, 0, 0);
+  }
+
+  .button:hover::after {
+    opacity: 1;
+    transform: skewX(-20deg) translate3d(430%, 0, 0);
+    transition: transform 700ms var(--motion-ease-standard), opacity 120ms linear;
+  }
+
+  .button:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .button--primary:hover {
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-orange-500) 55%, transparent);
+  }
+
+  /* Cartões e itens de lista levantam e ganham sombra; a foto dentro dá zoom. */
+  .story-card,
+  .profile-card,
+  .single,
+  .edition,
+  .photo-card,
+  .info-card {
+    transition: transform var(--motion-duration-base) var(--motion-ease-standard), box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+  }
+
+  .story-card:hover,
+  .profile-card:hover,
+  .single:hover,
+  .edition:hover,
+  .photo-card:hover,
+  .info-card:hover {
+    transform: translate3d(0, -0.35rem, 0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .story-card__art,
+  .profile-card__art {
+    transition: transform 900ms var(--motion-reveal-ease);
+  }
+
+  .story-card:hover .story-card__art,
+  .profile-card:hover .profile-card__art {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- Sublinhado animado nos links do menu e do rodapé ---------- */
+.site-nav__link,
+.site-footer__list a {
+  position: relative;
+}
+
+.site-nav__link::after,
+.site-footer__list a::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0.55rem;
+  inset-inline: var(--space-3);
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-on-dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-duration-slow) var(--motion-ease-standard);
+}
+
+.site-footer__list a::after {
+  inset-inline: 0;
+  inset-block-end: -0.1rem;
+}
+
+.site-nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .site-nav__link:hover::after,
+  .site-footer__list a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.site-nav__link:focus-visible::after,
+.site-footer__list a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Cabeçalho que encolhe: o símbolo e o texto diminuem em transform ---------- */
+.brand__shepherd {
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+  transform-origin: left center;
+}
+
+.site-header.is-compact .brand__shepherd {
+  transform: scale(0.86);
+}
+
+/* ---------- Anéis pulsando (selo "em breve") e brilho lento nos números ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot {
+    animation: pulse-dot 2.4s ease-out 2;
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-yellow-400) 70%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.75rem transparent;
+  }
+}
+
+/* ---------- Camada de foto (parallax + Ken Burns): preenche o contêiner que recorta ---------- */
+.photo-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-layer picture,
+.photo-layer img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Faixa de letreiro (frases e atrações) ---------- */
+.marquee-band {
+  padding-block: var(--space-4);
+  background: var(--color-navy-800);
+  color: var(--color-white);
+}
+
+.marquee-band .marquee__group {
+  font-family: var(--font-script);
+  font-size: var(--text-script-md);
+  line-height: 1.3;
+}
+
+/* Losango decorativo entre as frases: forma em CSS, nada para o leitor de tela. */
+.marquee-band .marquee__group li + li::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: var(--space-6);
+  background: var(--color-accent-on-dark);
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+.marquee-band .marquee__group li {
+  white-space: nowrap;
+}
+
+.marquee-band .marquee.is-running .marquee__group {
+  gap: 0 var(--space-6);
+}
+
+.marquee-band .marquee__group li:nth-child(even) {
+  color: var(--color-yellow-400);
+}
+
+/*
+ * ---------- Efeitos presos à rolagem (CSS puro, sem JS) ----------
+ * Quem controla o avanço é a pessoa: parou de rolar, parou o movimento. Sem suporte, nada muda na página.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Barra fina no topo que mostra quanto da página já passou. */
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: var(--z-float);
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 4px;
+      background: linear-gradient(90deg, var(--color-orange-500), var(--color-yellow-400));
+      pointer-events: none;
+      transform-origin: 0 50%;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* A abertura recua e se apaga enquanto a próxima seção sobe. */
+    .hero__inner,
+    .page-hero__inner {
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 5svh 75svh;
+    }
+
+    /* Títulos manuscritos aparecem da esquerda para a direita, como se estivessem sendo escritos. */
+    main h2.font-script {
+      animation: script-write ease-out both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 24%;
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    opacity: 0.15;
+    transform: translate3d(0, 5rem, 0) scale(0.94);
+  }
+}
+
+@keyframes script-write {
+  from {
+    clip-path: inset(-25% 105% -25% -5%);
+  }
+
+  to {
+    clip-path: inset(-25% -5% -25% -5%);
+  }
+}

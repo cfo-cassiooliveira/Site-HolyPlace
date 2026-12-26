@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Arte de prévia (modelo)</title>
+  <!-- Modelo das artes de compartilhamento. Os campos entre chaves duplas são preenchidos por scripts/render-og.mjs. -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="og.css">
+</head>
+<body class="og {{modifier}}" data-variant="{{variant}}">
+  <div class="og__bg"></div>
+  {{photo_html}}
+  <div class="og__veil"></div>
+  <div class="og__halo" aria-hidden="true"></div>
+  <main class="og__safe">
+    <img class="og__mark" src="../images/brand/shepherd-line.webp" alt="">
+    <p class="og__tagline">Missão Católica</p>
+    <p class="og__title">{{title}}</p>
+    <p class="og__line">{{line}}</p>
+  </main>
+</body>
+</html>

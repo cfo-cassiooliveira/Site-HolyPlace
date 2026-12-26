@@ -1,0 +1,28 @@
+{
+  "name": "Missão Católica Holy Place",
+  "short_name": "Holy Place",
+  "description": "Missão Católica Holy Place, de Batatais-SP.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "browser",
+  "theme_color": "#08142e",
+  "background_color": "#08142e",
+  "icons": [
+    {
+      "src": "favicons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "favicons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

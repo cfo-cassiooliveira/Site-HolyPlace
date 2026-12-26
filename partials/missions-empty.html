@@ -1,0 +1,4 @@
+<div class="agenda__empty" data-agenda-empty hidden>
+  <p class="agenda__empty-text">Nenhuma missão marcada agora. Segue a gente no Instagram para saber das próximas.</p>
+  {{#each site.social where="id:instagram"}}<a class="button button--outline button--sm" href="{{url}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#{{icon}}"/></svg><span>Seguir no Instagram</span><span class="visually-hidden"> (abre em nova aba)</span></a>{{/each}}
+</div>

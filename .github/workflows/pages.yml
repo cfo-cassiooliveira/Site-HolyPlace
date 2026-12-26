@@ -1,0 +1,51 @@
+# Deploy do site no GitHub Pages por Actions (domínio holyplace.com.br).
+# Prévia x produção: enquanto o site é protótipo, a DEV-001 é publicada como PRÉVIA (noindex, fotos versionadas
+# por decisão do usuário em 22/12/2026). A master é a produção: só recebe o lançamento oficial, depois do PR com o
+# job "release-check (sem pendências)" verde. Os dois publicam no mesmo ambiente "github-pages"; vale o último
+# deploy, então a prévia precisa ser removida das branches de publicação no lançamento.
+# O artefato é montado por scripts/build-site.mjs com uma lista explícita de arquivos públicos.
+name: pages
+
+on:
+  push:
+    branches: [master, DEV-001]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Um deploy por vez; o que está em andamento termina (não cancela um deploy no meio).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: monta o artefato
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # Sem dependências npm: o script só usa módulos do Node. Falha se alguma referência do site ficar de fora.
+      - run: node scripts/build-site.mjs --out _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    name: publica no Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,16 @@
+<nav class="breadcrumb-trail" aria-label="Você está em">
+  <ol class="breadcrumb-trail__list">
+    <li><a href="{{page.base}}">Início</a></li>
+    <li aria-current="page">{{page.crumb}}</li>
+  </ol>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Início", "item": {{json site.url}} },
+    { "@type": "ListItem", "position": 2, "name": {{json page.crumb}}, "item": "{{site.url}}{{page.path}}" }
+  ]
+}
+</script>

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "category": "holyzinho",
+  "images": [
+    {
+      "slug": "holyzinho-036",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        },
+        {
+          "width": 1440,
+          "height": 2160
+        },
+        {
+          "width": 1920,
+          "height": 2880
+        }
+      ]
+    },
+    {
+      "slug": "holyzinho-128",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 720
+        },
+        {
+          "width": 768,
+          "height": 1152
+        },
+        {
+          "width": 1080,
+          "height": 1620
+        }
+      ]
+    },
+    {
+      "slug": "holyzinho-188",
+      "profile": "content",
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "variants": [
+        {
+          "width": 480,
+          "height": 319
+        },
+        {
+          "width": 768,
+          "height": 511
+        }
+      ]
+    }
+  ]
+}
