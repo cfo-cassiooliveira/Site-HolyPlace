@@ -5,8 +5,8 @@ test.describe('missions agenda', () => {
     test.skip(!javaScriptEnabled, 'a agenda é filtrada por JavaScript');
     await page.clock.install({ time: new Date('2027-06-01T12:00:00-03:00') });
     await page.goto('/missions/');
-    const titles = await page.locator('[data-agenda-item] .agenda__title').allTextContents();
-    expect(titles).toEqual(['Festival de Inverno', 'Setembro Amarelo nas ruas', 'Cantata de Natal']);
+    // Espera o filtro do módulo da agenda, que pode rodar depois do carregamento da página.
+    await expect(page.locator('[data-agenda-item] .agenda__title')).toHaveText(['Festival de Inverno', 'Setembro Amarelo nas ruas', 'Cantata de Natal']);
     await expect(page.locator('[data-agenda-empty]')).toBeHidden();
   });
 
